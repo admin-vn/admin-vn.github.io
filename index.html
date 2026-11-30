@@ -513,6 +513,11 @@ main .head p,main .eyebrow,main .st-side,main .cta,main .badge span{text-align:i
 .app.soon{cursor:default}.app.soon .more{color:var(--muted)}
 .ico.vb{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-weight:900;font-size:26px;color:#fff;background:linear-gradient(135deg,#2b6cff,#1741a6);box-shadow:0 8px 18px -8px #1741a6;flex:none}
 .apps{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+
+/* giá trị cốt lõi: các ô cao bằng nhau, tiêu đề cùng chiều cao để phần mô tả thẳng hàng */
+.gt-vals>div{grid-template-rows:auto 3.9em 1fr;align-content:stretch}
+.gt-vals b{display:flex;align-items:flex-start}
+@media (max-width:640px){.gt-vals>div{grid-template-rows:auto auto 1fr}}
 </style>
 
 <div class="wrap">
