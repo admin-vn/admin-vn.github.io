@@ -597,6 +597,7 @@ main .head p,main .eyebrow,main .st-side,main .cta,main .badge span{text-align:i
     <div class="bar glass">
       <div><b style="color:var(--ink)">NQG Software Hub</b> · Tác giả: Nguyễn Quang Giàu</div>
       <nav><a href="#phan-mem">Phần mềm</a><a href="https://admin-vn.github.io/nqg-pdf/">NQG-PDF</a><a href="#ung-ho">Ủng hộ, liên hệ</a></nav>
+      <div class="nq-stats" id="nqStats"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Lượt xem: <b id="nqViews">…</b></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Lượt tải: <b id="nqDl">…</b></span></div>
     </div>
   </footer>
 </div>
@@ -648,3 +649,22 @@ window.addEventListener('scroll',f,{passive:true});f()})();</script>
 </style>
 </body>
 </html>
+<style>
+.nq-stats{display:flex;gap:10px;flex-wrap:wrap;width:100%;justify-content:center}
+.nq-stats span{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;font-weight:600;color:#3a1fb0;border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#6366f1,#d946ef,#06b6d4) border-box}
+.nq-stats b{font-family:var(--f-mono);color:#141327}
+.nq-stats svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<script>
+(function(){
+  var fmt=function(n){return Number(n).toLocaleString('vi-VN')};
+  var v=document.getElementById('nqViews'),d=document.getElementById('nqDl');
+  var k='nqg-seen-trang-chu',seen=false;try{seen=sessionStorage.getItem(k)}catch(e){}
+  fetch('https://api.counterapi.dev/v1/admin-vn-github-io/trang-chu'+(seen?'':'/up')).then(function(r){return r.json()}).then(function(j){
+    if(j&&j.count!=null){v.textContent=fmt(j.count);try{sessionStorage.setItem(k,'1')}catch(e){}}else throw 0;
+  }).catch(function(){v.parentNode.style.display='none'});
+  fetch('https://api.github.com/repos/admin-vn/nqg-pdf/releases?per_page=100').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){
+    var t=0;a.forEach(function(x){(x.assets||[]).forEach(function(s){t+=s.download_count||0})});d.textContent=fmt(t);
+  }).catch(function(){d.parentNode.style.display='none'});
+})();
+</script>
