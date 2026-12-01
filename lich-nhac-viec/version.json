@@ -1,10 +1,10 @@
 {
-  "version": "1.0.3",
+  "version": "1.0.4",
   "date": "01/12/2026",
   "notes": [
-    "Giao diện Cài đặt mới: thẻ mục ngang, ô tích, khung xem trước lịch",
-    "Thêm nút Hủy (trả lại cài đặt như lúc mở) và Lưu cài đặt"
+    "Cửa sổ Cài đặt rộng hơn; hiện đủ ô Chủ nhật trong Ngày cuối tuần",
+    "Ô chọn ngày cuối tuần cùng kiểu ô tích mới"
   ],
-  "url": "https://admin-vn.github.io/lich-nhac-viec/NQG-Lich-1.0.3-Setup.exe",
+  "url": "https://admin-vn.github.io/lich-nhac-viec/NQG-Lich-1.0.4-Setup.exe",
   "page": "https://admin-vn.github.io/lich-nhac-viec/"
 }
