@@ -1,0 +1,2 @@
+25bedc3c9977fab50644da5c5a8360d23814e6fe641c8fc22235c66fcbe0742e  NQG-Lich-1.0.2-Setup.exe
+0e6270cac43e3249842f1363a4bf85e9d5d4a803fdc2ea4d9c304b90cde65ee4  NQG-Lich-1.0.2-Portable.zip
