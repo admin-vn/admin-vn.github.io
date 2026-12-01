@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Mẫu hiệu ứng tiêu đề NQG</title>
+<!-- Tác giả: Nguyễn Quang Giàu - NQG Software Hub -->
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{--g:linear-gradient(90deg,#2554e8,#7c3aed 50%,#db2777)}
+*{box-sizing:border-box}body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:#f5f7fb;color:#0f172a}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+h1.page{font-size:20px;margin:0 0 4px}p.sub{margin:0 0 18px;color:#64748b;font-size:14px}
+.card{background:#fff;border:1.5px solid #e3e8f4;border-radius:18px;padding:18px 20px 22px;margin-bottom:16px;box-shadow:0 10px 24px -22px #7c3aed;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.top b{font-size:14px;color:#7c3aed}.top b span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--g);color:#fff;margin-right:8px}
+.top button{font:inherit;font-size:13px;font-weight:800;border:1.5px solid #c7d2fe;background:#eef2ff;color:#3730a3;border-radius:999px;padding:6px 14px;cursor:pointer}
+.t{font-size:clamp(28px,6vw,64px);font-weight:900;line-height:1.1;letter-spacing:-.01em;text-align:center;white-space:nowrap}
+.ch{display:inline-block;white-space:pre}
+/* 1 gradient chạy */
+.e1{background:linear-gradient(90deg,#2554e8,#7c3aed,#db2777,#7c3aed,#2554e8);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+/* 2 ánh sáng quét */
+.e2{position:relative;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.e2:after{content:attr(data-t);position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s ease-in-out infinite}
+@keyframes shine{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+/* 3 hiện từng chữ */
+.e3 .ch{background:var(--g);background-size:var(--w) 100%;background-position:calc(var(--i)*-1) 0;-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:translateY(30px);animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--n)*55ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+/* 4 phát sáng nhịp thở */
+.e4{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 0 rgba(124,58,237,0))}50%{filter:drop-shadow(0 0 14px rgba(124,58,237,.55)) drop-shadow(0 0 4px rgba(219,39,119,.5))}}
+/* 5 viền vẽ rồi tô */
+.e5 svg{width:100%;max-width:900px;height:auto;overflow:visible}
+.e5 text{font-family:"Be Vietnam Pro",sans-serif;font-weight:900;font-size:76px;fill:url(#g5);fill-opacity:0;stroke:url(#g5);stroke-width:1.6;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s ease forwards,fill .8s 1.9s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fill{to{fill-opacity:1}}
+/* 6 gợn sóng */
+.e6 .ch{background:var(--g);background-size:var(--w) 100%;background-position:calc(var(--i)*-1) 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wave 1.8s ease-in-out infinite;animation-delay:calc(var(--n)*80ms)}
+@keyframes wave{0%,60%,100%{transform:none}30%{transform:translateY(-14px)}}
+/* 7 nổi 3D */
+.e7{color:#7c3aed;text-shadow:1px 1px 0 #6d28d9,2px 2px 0 #5b21b6,3px 3px 0 #4c1d95,4px 4px 0 #3b0764,6px 8px 14px rgba(59,7,100,.35);background:none;animation:pop 3s ease-in-out infinite}
+.e7 span{color:#2554e8}.e7 i{font-style:normal;color:#db2777}
+@keyframes pop{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+/* 8 đổi màu cầu vồng */
+.e8{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;animation:hue 5s linear infinite}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+/* 9 gõ chữ */
+.e9{display:inline-block;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;overflow:hidden;border-right:4px solid #7c3aed;width:0;animation:type 2.6s steps(16) forwards,caret .8s step-end infinite}
+.c9{text-align:center}
+@keyframes type{to{width:var(--tw)}}@keyframes caret{50%{border-color:transparent}}
+@media (max-width:640px){.t{white-space:normal}.e9{white-space:nowrap;font-size:26px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style></head><body><div class="wrap">
+<h1 class="page">Mẫu hiệu ứng tiêu đề "NQG SOFTWARE HUB"</h1>
+<p class="sub">Anh xem rồi chọn số mẫu ưng ý. Bấm "Phát lại" để xem lại hiệu ứng.</p>
+<div id="list"></div>
+</div>
+<script>
+var T="NQG SOFTWARE HUB";
+var list=[
+ ["Màu chạy liên tục",'<div class="t e1">'+T+'</div>'],
+ ["Ánh sáng quét qua",'<div class="t e2" data-t="'+T+'">'+T+'</div>'],
+ ["Hiện lên từng chữ",'<div class="t e3 split"></div>'],
+ ["Phát sáng nhịp thở",'<div class="t e4">'+T+'</div>'],
+ ["Vẽ viền rồi tô màu",'<div class="t e5"><svg viewBox="0 0 900 100"><defs><linearGradient id="g5"><stop offset="0" stop-color="#2554e8"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/></linearGradient></defs><text x="450" y="78" text-anchor="middle">'+T+'</text></svg></div>'],
+ ["Gợn sóng",'<div class="t e6 split"></div>'],
+ ["Nổi khối 3D",'<div class="t e7"><span>NQG</span> SOFTWARE <i>HUB</i></div>'],
+ ["Đổi màu cầu vồng",'<div class="t e8">'+T+'</div>'],
+ ["Gõ chữ như máy đánh chữ",'<div class="t c9"><span class="e9">'+T+'</span></div>']
+];
+var box=document.getElementById('list');
+list.forEach(function(x,i){var c=document.createElement('div');c.className='card';c.innerHTML='<div class="top"><b><span>'+(i+1)+'</span>'+x[0]+'</b><button type="button">Phát lại</button></div><div class="stage">'+x[1]+'</div>';box.appendChild(c);
+ var st=c.querySelector('.stage');
+ function prep(){st.innerHTML=x[1];var s=st.querySelector('.split');if(s){var n=0;T.split('').forEach(function(ch){var e=document.createElement('span');e.className='ch';e.textContent=ch;e.style.setProperty('--n',n++);s.appendChild(e)});requestAnimationFrame(function(){var w=s.getBoundingClientRect(),L=w.left;s.querySelectorAll('.ch').forEach(function(e){e.style.setProperty('--w',w.width+'px');e.style.setProperty('--i',(e.getBoundingClientRect().left-L)+'px')})})}
+  var t9=st.querySelector('.e9');if(t9){t9.style.width='auto';var W=t9.scrollWidth;t9.style.width='';t9.style.setProperty('--tw',(W+6)+'px')}}
+ (document.fonts?document.fonts.ready:Promise.resolve()).then(prep);c.querySelector("button").onclick=prep;
+});
+</script>
+</body></html>
