@@ -444,6 +444,10 @@ body{background:var(--white)}
 @media (max-width:980px){.hero-title{margin-bottom:-16px}}
 @media (max-width:980px){.win{transform:none}.stage{perspective:none}.theme{margin-left:auto}.burger{margin-left:8px}}
 @media (prefers-reduced-motion:reduce){.rv{animation:none!important;opacity:1!important;transform:none!important}.win{transform:none!important}}
+.brand svg{border-radius:12px;box-shadow:0 4px 14px -4px rgba(124,58,237,.55)}
+.brand b{font-weight:900;letter-spacing:-.015em}.brand b i{font-style:normal;background:linear-gradient(90deg,#2554e8,#7c3aed 55%,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ftr .brand b i{background:linear-gradient(90deg,#8fb0ff,#c4a5ff 55%,#f9a8d4);-webkit-background-clip:text;background-clip:text}
+.brand small{letter-spacing:.1em}
 </style>
 </head>
 <body>
@@ -451,11 +455,8 @@ body{background:var(--white)}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="logo" viewBox="0 0 48 48">
-      <rect width="48" height="48" rx="12" fill="#0b1f4d"/>
-      <path d="M12 34V14l12 20V14" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M35 18.2A7.4 7.4 0 1 0 36.5 25v-1h-5" fill="none" stroke="#4f7dff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
+    <linearGradient id="nqgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2554e8"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="url(#nqgG)"/><path d="M2 14a12 12 0 0 1 12-12h20a12 12 0 0 1 12 12v4H2z" fill="#fff" opacity=".12"/><g fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 29.5v-11l7 11v-11"/><circle cx="23.5" cy="24" r="5.5"/><path d="M25.8 26.6l2.6 2.8"/><path d="M40.3 20.6a5.5 5.5 0 1 0 .7 4.4h-3.4"/></g><circle cx="17" cy="38" r="2" fill="#facc15"/><circle cx="24" cy="38" r="2" fill="#4ade80"/><circle cx="31" cy="38" r="2" fill="#7dd3fc"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   </defs>
 </svg>
@@ -464,7 +465,7 @@ body{background:var(--white)}
   <div class="wrap">
     <a class="brand" href="#trang-chu" aria-label="NQG Software Hub, về đầu trang">
       <svg aria-hidden="true"><use href="#logo"/></svg>
-      <span><b>NQG Software Hub</b><small>Nguyễn Quang Giàu</small></span>
+      <span><b>NQG <i>Software Hub</i></b><small>Nguyễn Quang Giàu</small></span>
     </a>
     <nav class="nav" id="nav" aria-label="Điều hướng chính">
       <a href="#trang-chu">Trang chủ</a>
@@ -607,7 +608,7 @@ body{background:var(--white)}
   <div class="wrap">
     <div class="grid">
       <div>
-        <a class="brand" href="#trang-chu"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>NQG Software Hub</b><small>Nguyễn Quang Giàu</small></span></a>
+        <a class="brand" href="#trang-chu"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>NQG <i>Software Hub</i></b><small>Nguyễn Quang Giàu</small></span></a>
         <p>Giải pháp phần mềm thiết thực cho công việc chuyên nghiệp. Phần mềm được chia sẻ miễn phí cho cộng đồng.</p>
       </div>
       <div><h4>Điều hướng</h4><ul><li><a href="#trang-chu">Trang chủ</a></li><li><a href="#phan-mem">Phần mềm</a></li><li><a href="#gioi-thieu">Giới thiệu</a></li><li><a href="#huong-dan">Hướng dẫn</a></li><li><a href="#lien-he">Liên hệ</a></li></ul></div>
