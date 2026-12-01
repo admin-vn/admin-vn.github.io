@@ -333,6 +333,36 @@ body{background:var(--white)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme .sun{display:none}:root:not([data-theme="light"]) .theme .moon{display:block}}
 .pcard .dlinfo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
 .pcard .dlinfo .copy{padding:3px 10px;font-size:12px}
+/* thẻ phần mềm v2: 2 cột, ảnh trên, nhãn an toàn */
+.products{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.products .soon{grid-column:1/-1}
+.pcard{display:flex;flex-direction:column;position:relative}
+.pcard:hover{transform:translateY(-4px)}
+.pcard .shot{position:relative;padding:20px 20px 0;background:radial-gradient(120% 90% at 0 0,#2554e8 0,#0b1f4d 70%);overflow:hidden;display:block}
+.pcard .shot:after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(11,31,77,.35));pointer-events:none}
+.pcard .shot img{border-radius:12px 12px 0 0;box-shadow:0 -6px 30px -10px rgba(0,0,0,.5);transition:transform .4s;display:block}
+.pcard:hover .shot img{transform:scale(1.03)}
+.pcard .new{position:absolute;top:14px;right:14px;z-index:2;background:linear-gradient(135deg,#f43f5e,#e11d48);color:#fff;font-size:12px;font-weight:800;padding:4px 11px;border-radius:999px;box-shadow:0 6px 16px -6px rgba(225,29,72,.8)}
+.pcard .body{padding:26px 28px 24px;gap:14px;flex:1}
+.ptop{margin-top:-62px;flex-direction:column;align-items:flex-start;gap:10px;position:relative;z-index:2}
+.ptop h3{margin-bottom:2px}
+.ptop img{width:76px;height:76px;border-radius:20px;border:4px solid var(--white);background:var(--white);box-shadow:0 10px 24px -10px rgba(11,31,77,.55)}
+.ptop h3{font-size:1.45rem;line-height:1.2}
+.pcard .desc{text-align:left;font-size:15.5px}
+.feats li{font-size:14px}
+.safe{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1px solid #bbf7d0}
+.safe .si{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 6px 14px -6px rgba(22,163,74,.8)}
+.safe .si svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.safe b{display:block;color:#15803d;font-size:15px;line-height:1.3}.safe small{color:#3f6b52;font-size:12.5px;line-height:1.35;display:block}
+.pcard .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pcard .acts .btn{justify-content:center}
+.pcard .acts .btn-dl{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:0;box-shadow:0 10px 22px -10px rgba(22,163,74,.9)}
+.pcard .acts .btn-dl:hover{filter:brightness(1.07);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .safe{background:#0f2a1e;border-color:#1f5137}:root:not([data-theme="light"]) .safe b{color:#4ade80}:root:not([data-theme="light"]) .safe small{color:#a7d7bb}}
+:root[data-theme="dark"] .safe{background:#0f2a1e;border-color:#1f5137}:root[data-theme="dark"] .safe b{color:#4ade80}:root[data-theme="dark"] .safe small{color:#a7d7bb}
+@media (max-width:980px){.products{grid-template-columns:1fr}}
+@media (max-width:640px){.pcard .body{padding:22px 20px}.feats{grid-template-columns:1fr}.pcard .shot{padding:14px 14px 0}}
+
 @media (min-width:1100px){.hero h1{white-space:nowrap}}
 .hero-title{grid-column:1/-1;margin-bottom:-24px}
 .hero-title h1{margin-bottom:0}
@@ -540,7 +570,8 @@ body{background:var(--white)}
     "download": "https://admin-vn.github.io/nqg-pdf/#tai-ve",
     "platform": "Windows 10/11 x64",
     "sizeMB": 168,
-    "sha256": "97B30FA435875D3128A63F5093FB9C89F62DD5FD0D2EE334CF95E670C4878791"
+    "sha256": "97B30FA435875D3128A63F5093FB9C89F62DD5FD0D2EE334CF95E670C4878791",
+    "scan": "Đã quét Microsoft Defender 30/11/2026, không phát hiện mối đe dọa"
   },
   {
     "id": "lich-nhac-viec",
@@ -557,7 +588,9 @@ body{background:var(--white)}
     "download": "https://admin-vn.github.io/lich-nhac-viec/#tai-ve",
     "platform": "Windows 10/11",
     "sizeMB": 0.5,
-    "sha256": "56E706302512B58FAFE1BF211B75F2E8640C6B4122A190E0B0151413AD91E32C"
+    "sha256": "56E706302512B58FAFE1BF211B75F2E8640C6B4122A190E0B0151413AD91E32C",
+    "scan": "Đã quét Microsoft Defender 01/12/2026, không phát hiện mối đe dọa",
+    "badge": "Mới"
   }
 ]
 </script>
@@ -571,12 +604,12 @@ body{background:var(--white)}
   box.innerHTML=list.map(function(p){
     return '<article class="pcard rv" id="sp-'+esc(p.id)+'">'+
       '<a class="shot" href="'+esc(p.detail)+'" tabindex="-1"><picture>'+(p.shot700?'<source type="image/webp" srcset="'+esc(p.shot700)+' 700w, '+esc(p.shot)+' 1400w" sizes="(max-width:980px) 100vw, 50vw">':'')+'<img src="'+esc(p.shot)+'" width="'+p.shotW+'" height="'+p.shotH+'" alt="Giao diện phần mềm '+esc(p.name)+'" loading="lazy" decoding="async"></picture></a>'+
-      '<div class="body"><div class="ptop"><img src="'+esc(p.logo)+'" width="60" height="60" alt="Logo '+esc(p.name)+'" loading="lazy"><div><h3>'+esc(p.name)+'</h3><span class="ver" data-ver>Phiên bản '+esc(p.version)+'</span></div></div>'+
+      (p.badge?'<span class="new">'+esc(p.badge)+'</span>':'')+'<div class="body"><div class="ptop"><img src="'+esc(p.logo)+'" width="60" height="60" alt="Logo '+esc(p.name)+'" loading="lazy"><div><h3>'+esc(p.name)+'</h3><span class="ver" data-ver>Phiên bản '+esc(p.version)+'</span></div></div>'+
       '<p class="desc">'+esc(p.desc)+'</p>'+
       '<ul class="feats">'+p.features.map(function(f){return '<li>'+tick+esc(f)+'</li>'}).join('')+'</ul>'+
-      '<div class="meta">'+p.meta.map(function(m){return '<span>'+esc(m)+'</span>'}).join('')+'</div>'+
+      (p.scan?'<div class="safe"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>Phần mềm an toàn</b><small>'+esc(p.scan)+'</small></div></div>':'')+'<div class="meta">'+p.meta.map(function(m){return '<span>'+esc(m)+'</span>'}).join('')+'</div>'+
       '<div class="acts"><a class="btn btn-primary" href="'+esc(p.detail)+'">Xem chi tiết<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
-      '<a class="btn btn-outline" href="'+esc(p.download)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Tải phần mềm</a></div>'+
+      '<a class="btn btn-dl" href="'+esc(p.download)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Tải phần mềm</a></div>'+
       (p.sha256?'<p class="dlinfo"><span>'+esc(p.platform||'')+' · '+esc(p.sizeMB)+' MB · SHA256: '+esc(p.sha256.slice(0,8))+'…'+esc(p.sha256.slice(-7))+'</span><button type="button" class="copy" data-copy-text="'+esc(p.sha256)+'" aria-label="Sao chép mã SHA256 đầy đủ">Sao chép SHA256</button></p>':'')+
       '</div></article>';
   }).join('')+
