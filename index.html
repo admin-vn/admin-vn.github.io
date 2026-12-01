@@ -376,7 +376,16 @@ body{background:var(--white)}
 .sec{padding:52px 0!important}
 .sec-head{margin-bottom:26px!important}
 .sec-head h2{margin:8px 0 8px!important}
-.ftr{padding:44px 0 22px!important}
+.ftr{padding:26px 0 14px!important;font-size:14px}
+.ftr .grid{gap:18px 28px!important;align-items:start}
+.ftr .brand{margin-bottom:6px!important}
+.ftr p{font-size:13.5px;line-height:1.5}
+.ftr h4{margin-bottom:6px!important;font-size:12.5px!important}
+.ftr ul{display:flex!important;flex-wrap:wrap;gap:0 14px!important}
+.ftr ul a{padding:2px 0!important}
+.ftr .nq-stats{margin-top:0!important}
+.ftr .bottom{margin-top:14px!important;padding-top:12px!important}
+@media (max-width:640px){.ftr .grid{grid-template-columns:1fr 1fr!important}.ftr .grid>div:first-child{grid-column:1/-1}}
 @media (max-width:640px){.hero{padding:28px 0 32px!important}.sec{padding:38px 0!important}}
 /* ô màu đồng bộ với trang phần mềm */
 .vals .val:nth-child(1),.steps .step:nth-child(1){--c:#2554e8;--c2:#5b8cff}
@@ -599,9 +608,9 @@ body{background:var(--white)}
       <div><h4>Phần mềm</h4><ul id="ftProducts"><li><a href="https://admin-vn.github.io/nqg-pdf/">NQG-PDF</a></li><li><a href="https://admin-vn.github.io/lich-nhac-viec/">Lịch và nhắc việc</a></li></ul></div>
       <div><h4>Liên hệ</h4><ul><li><a href="https://zalo.me/g/mzkqk31owwgvojfmddqn" target="_blank" rel="noopener">Nhóm Zalo người dùng</a></li><li><a href="#gop-y" data-fb>Góp ý</a></li><li><a href="#lien-he">Ủng hộ tác giả</a></li><li><a href="https://www.dhsphue.edu.vn/" target="_blank" rel="noopener">Trường ĐHSP, Đại học Huế</a></li></ul></div>
     </div>
-    <div class="nq-stats" id="nqStats" aria-label="Thống kê lượt xem và lượt tải"></div>
     <div class="bottom">
       <span>© 2026 NQG Software Hub · Tác giả: Nguyễn Quang Giàu</span>
+      <div class="nq-stats" id="nqStats" aria-label="Thống kê lượt xem và lượt tải"></div>
       <span class="ver">Website v2.0</span>
     </div>
   </div>
