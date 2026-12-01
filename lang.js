@@ -35,7 +35,7 @@
   document.addEventListener("click",function(){box.classList.remove("open")});
   box.querySelectorAll("li button").forEach(function(x){x.onclick=function(){setC(x.getAttribute("data-l"));location.reload()}});
   var t=document.getElementById("themeBtn");
-  if(t)t.parentNode.insertBefore(box,t);else{var w=document.querySelector("header .wrap");if(w)w.appendChild(box);else document.body.appendChild(box);}
+  var tr=document.querySelector("header .tr");if(t)t.parentNode.insertBefore(box,t);else if(tr)tr.insertBefore(box,tr.firstChild);else{var w=document.querySelector("header .wrap");if(w)w.appendChild(box);else document.body.appendChild(box);}
   if(c!=="vi"){
     var g=document.createElement("div");g.id="google_translate_element";document.body.appendChild(g);
     window.nqgGT=function(){new google.translate.TranslateElement({pageLanguage:"vi",autoDisplay:false},"google_translate_element")};
