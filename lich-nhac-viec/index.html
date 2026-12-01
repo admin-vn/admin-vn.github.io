@@ -177,5 +177,12 @@ footer{margin-top:60px;background:var(--navy);color:#aebbe0;padding:28px 0;font-
 <footer><div class="wrap">© 2026 NQG Software Hub · Tác giả: Nguyễn Quang Giàu · <a href="https://admin-vn.github.io/#lien-he">Góp ý, ủng hộ tác giả</a></div></footer>
 <script>document.getElementById("themeBtn2").onclick=function(){var r=document.documentElement,n=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("nqg-theme",n)}catch(e){}}</script>
 <script src="/lang.js" defer></script>
+<!-- đếm cộng vào trang chủ, không hiển thị -->
+<script>
+(function(){var API="https://api.counterapi.dev/v1/nqg-hub-admin-vn/";
+var seen=false;try{seen=sessionStorage.getItem("nqg-seen")}catch(e){}
+if(!seen){fetch(API+"v-all/up").then(function(){try{sessionStorage.setItem("nqg-seen","1")}catch(e){}}).catch(function(){})}
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a[download],a[href*=\"/releases/\"],a[href$=\".exe\"],a[href$=\".zip\"]");if(!a)return;try{fetch(API+"d-all/up",{keepalive:true})}catch(e){}});})();
+</script>
 </body>
 </html>
