@@ -775,8 +775,7 @@ body{background:var(--white)}
   var dl='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>';
   box.innerHTML='<span class="st">'+eye+'Lượt xem: <b id="sv-all">…</b></span><span class="st">'+dl+'Lượt tải: <b id="sd-all">…</b></span>';
   var get=function(k,up){return fetch(API+(up?'hit/':'get/')+NS+k+'-all').then(function(r){return r.ok?r.json():{value:0}},function(){return {value:0}}).then(function(j){var e=document.getElementById('s'+k+'-all');if(e)e.textContent=fmt(j&&j.value)})};
-  var seen=false; try{seen=sessionStorage.getItem('nqg-seen')}catch(e){}
-  get('v',!seen).then(function(){try{sessionStorage.setItem('nqg-seen','1')}catch(e){}}).catch(function(){box.style.display='none'});
+  get('v',true).catch(function(){});
   get('d',false).catch(function(){});
   document.addEventListener('click',function(ev){
     var a=ev.target.closest&&ev.target.closest('a[href*="/releases/"],a[download],a[href$=".exe"],a[href$=".zip"]'); if(!a) return;
