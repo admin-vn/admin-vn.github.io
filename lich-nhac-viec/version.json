@@ -1,10 +1,10 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "date": "01/12/2026",
   "notes": [
-    "Logo mới kiểu vuông bo góc",
-    "Lời ngỏ mới trong hộp Ủng hộ tác giả"
+    "Giao diện Cài đặt mới: thẻ mục ngang, ô tích, khung xem trước lịch",
+    "Thêm nút Hủy (trả lại cài đặt như lúc mở) và Lưu cài đặt"
   ],
-  "url": "https://admin-vn.github.io/lich-nhac-viec/NQG-Lich-1.0.2-Setup.exe",
+  "url": "https://admin-vn.github.io/lich-nhac-viec/NQG-Lich-1.0.3-Setup.exe",
   "page": "https://admin-vn.github.io/lich-nhac-viec/"
 }
