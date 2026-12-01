@@ -468,6 +468,19 @@ body{background:var(--white)}
 .hbrand .g:after{content:attr(data-t);position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.75) 45%,#fff 50%,rgba(255,255,255,.75) 55%,transparent 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nqgShine 2.6s ease-in-out infinite;pointer-events:none}
 @keyframes nqgShine{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
 @media (prefers-reduced-motion:reduce){.hbrand .g:after{animation:none;display:none}}
+.support .donate{display:block!important;position:relative;overflow:hidden;padding:24px 26px!important;border:1.5px solid #fbcfe8!important;background:linear-gradient(160deg,#fdf2f8,#fff 60%)!important}
+.support .donate:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#2554e8,#7c3aed 55%,#db2777)}
+.support .donate h3{margin:0 0 4px;font-size:1.25rem;background:linear-gradient(90deg,#7c3aed,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.support .donate .dsub{margin:0 0 16px;font-size:14.5px;color:var(--muted)}
+.support .donate .dbody{display:grid;grid-template-columns:190px 1fr;gap:22px;align-items:center}
+.support .donate .qr{width:100%!important;height:auto!important;margin:0!important}
+.support .donate .row{display:grid!important;grid-template-columns:104px 1fr;align-items:center;gap:10px;padding:9px 0!important}
+.support .donate .row span{white-space:nowrap}
+.support .donate .row>b,.support .donate .row .v{justify-self:end;text-align:right}
+.support .donate .row .v{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px}
+.support .donate .row .v b{white-space:nowrap}.support .donate .copy{white-space:nowrap;flex:none}@media (min-width:641px){.support .donate .dbody{grid-template-columns:170px 1fr!important}}
+@media (max-width:640px){.support .donate{padding:18px 16px!important}.support .donate .dbody{grid-template-columns:1fr!important}.support .donate .qr{max-width:200px;justify-self:center}.support .donate .row{grid-template-columns:1fr!important;gap:4px}.support .donate .row>b,.support .donate .row .v{justify-self:start;text-align:left}}
+:root[data-theme="dark"] .support .donate{background:linear-gradient(160deg,#2a1030,#0f172a 60%)!important;border-color:#831843!important}
 </style>
 </head>
 <body>
@@ -604,12 +617,16 @@ body{background:var(--white)}
       </div>
       <div class="support">
         <div class="donate rv">
+          <h3>Ủng hộ tác giả</h3>
+          <p class="dsub">Quét mã VietQR bằng ứng dụng ngân hàng bất kỳ. Mọi sự ủng hộ đều được trân trọng.</p>
+          <div class="dbody">
           <img class="qr" src="qr.png" width="420" height="375" alt="Mã VietQR ủng hộ tác giả, ngân hàng MB Bank" loading="lazy" decoding="async">
           <div class="bank">
             <div class="row"><span>Ngân hàng</span><b>MB Bank</b></div>
             <div class="row"><span>Chủ tài khoản</span><b>NGUYỄN QUANG GIÀU</b></div>
             <div class="row"><span>Số tài khoản</span><div class="v"><b class="stk" id="stk">6222868222</b><button type="button" class="copy" data-copy="#stk">Sao chép</button></div></div>
             <div class="row"><span>Nội dung</span><div class="v"><b id="nd">Ung ho phan mem NQG</b><button type="button" class="copy" data-copy="#nd">Sao chép</button></div></div>
+          </div>
           </div>
         </div>
         <div class="contact rv">
