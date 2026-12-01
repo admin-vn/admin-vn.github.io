@@ -357,6 +357,17 @@ body{background:var(--white)}
 .eco .points svg{stroke:var(--c);flex:none;width:16px;height:16px}
 .eco .points .p1{--c:#16a34a}.eco .points .p2{--c:#2554e8}.eco .points .p3{--c:#7c3aed}.eco .points .p4{--c:#ea580c}
 @media (max-width:640px){.eco{padding:18px 16px 16px}.eco-apps{grid-template-columns:1fr}}
+
+.about .txt p+p{margin-top:10px}
+.vm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 16px}
+.vm>div{position:relative;overflow:hidden;padding:16px 18px;border-radius:18px;border:1.5px solid color-mix(in srgb,var(--c) 30%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--c) 11%,var(--white)),var(--white) 65%);box-shadow:0 12px 26px -22px var(--c)}
+.vm>div:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--c),var(--c2))}
+.vm1{--c:#2554e8;--c2:#5b8cff}.vm2{--c:#db2777;--c2:#f472b6}
+.vm .vi{float:left;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;margin:0 10px 4px 0;background:linear-gradient(135deg,var(--c),var(--c2));box-shadow:0 6px 14px -6px var(--c)}
+.vm .vi svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vm b{display:block;color:var(--c);font-size:16.5px;line-height:38px}
+.vm p{clear:both;margin:4px 0 0!important;font-size:15px;color:var(--text);text-align:justify}
+@media (max-width:640px){.vm{grid-template-columns:1fr}}
 /* ô màu đồng bộ với trang phần mềm */
 .vals .val:nth-child(1),.steps .step:nth-child(1){--c:#2554e8;--c2:#5b8cff}
 .vals .val:nth-child(2),.steps .step:nth-child(2){--c:#7c3aed;--c2:#a78bfa}
@@ -523,9 +534,16 @@ body{background:var(--white)}
       <div class="txt rv">
         <div class="sec-head" style="margin-bottom:18px">
           <p class="eyebrow">Giới thiệu tác giả</p>
-          <h2>Được phát triển từ nhu cầu thực tế</h2>
+          <h2>Từ thực tiễn công việc đến giải pháp công nghệ</h2>
         </div>
-        <p>NQG Software Hub là nơi tác giả Nguyễn Quang Giàu chia sẻ các phần mềm tiện ích do mình phát triển. Xuất phát từ công việc hành chính, văn phòng tại trường đại học, mỗi công cụ được làm ra để xử lý một việc cụ thể, sau đó tiếp tục hoàn thiện qua quá trình sử dụng thực tế.</p>
+        <p>NQG Software Hub là dự án phát triển và chia sẻ phần mềm tiện ích của Nguyễn Quang Giàu, hiện đang công tác tại Trường Đại học Sư phạm, Đại học Huế.</p>
+        <p>Xuất phát từ những nhu cầu thực tiễn trong công tác hành chính, quản lý và xử lý dữ liệu, dự án hướng đến xây dựng các công cụ ứng dụng công nghệ nhằm đơn giản hóa quy trình, giảm thiểu thao tác thủ công, tiết kiệm thời gian và nâng cao chất lượng công việc.</p>
+        <p>Mỗi phần mềm được phát triển trên tinh thần thiết thực, dễ sử dụng, ưu tiên bảo mật thông tin và không ngừng hoàn thiện thông qua quá trình sử dụng thực tế cũng như những đóng góp từ cộng đồng.</p>
+        <p>Không chỉ dừng lại ở việc phát triển các công cụ tiện ích, NQG Software Hub hướng đến xây dựng một hệ sinh thái phần mềm hữu ích, góp phần thúc đẩy ứng dụng công nghệ và chuyển đổi số trong môi trường giáo dục, hành chính và văn phòng.</p>
+        <div class="vm">
+          <div class="vm1"><span class="vi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b>Tầm nhìn</b><p>Xây dựng hệ sinh thái phần mềm thiết thực, hiện đại và đáng tin cậy, phục vụ nhu cầu công việc trong thời đại số.</p></div>
+          <div class="vm2"><span class="vi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.4 7.2 16.9l.9-5.4L4.2 7.7l5.4-.8z"/><path d="M12 17v5"/></svg></span><b>Sứ mệnh</b><p>Biến những vấn đề trong công việc hằng ngày thành các giải pháp công nghệ đơn giản, hiệu quả và dễ tiếp cận cho mọi người.</p></div>
+        </div>
         <div class="phil">
           <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><p><b>Giải quyết vấn đề thực tế</b><span>Phần mềm phải giải quyết được việc thật.</span></p></div>
           <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><p><b>Giao diện dễ sử dụng</b><span>Ai cũng dùng được, không cần hướng dẫn dài.</span></p></div>
