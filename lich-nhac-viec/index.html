@@ -108,7 +108,13 @@ ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
 footer{margin-top:60px;background:var(--navy);color:#aebbe0;padding:28px 0;font-size:14px}footer a{color:#cdd8f6}
 @media (max-width:640px){.hero .wrap{flex-direction:column;align-items:flex-start}.hero img{width:88px;height:88px}}
 </style>
-<style>.hero .htag{font-weight:800;font-size:1.08rem;margin:4px 0 8px;color:inherit}.hero .htag span{color:#fde047}.hero p{text-align:justify}</style>
+<style>.hero .htag{font-weight:800;font-size:1.08rem;margin:4px 0 8px;color:inherit}.hero .htag span{color:#fde047}.hero p{text-align:justify;max-width:none!important}.hero{padding-top:34px!important}.hero .wrap>div{flex:1;min-width:0}.hero .htag{margin:2px 0 4px!important}.hero p+p{margin-top:6px!important}.hero .ver{vertical-align:middle;margin-right:12px}.hero .hacts{display:inline-flex!important;vertical-align:middle;margin-top:12px!important}</style>
+<style>.sec-info{margin:18px 0 8px;padding:16px 20px;border-radius:18px;border:1.5px solid #bbf7d0;background:linear-gradient(160deg,#f0fdf4,#fff 70%);position:relative;overflow:hidden}
+.sec-info:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#16a34a,#4ade80)}
+.sec-info h3{display:flex;align-items:center;gap:8px;margin:2px 0 8px;color:#15803d;font-size:17px}.sec-info h3 svg{width:22px;height:22px;fill:none;stroke:#16a34a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sec-info ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}.sec-info li{font-size:14.5px;line-height:1.55;text-align:justify;color:#334155}.sec-info li b{color:#0f172a;margin-right:6px}.sec-info li b:after{content:":"}
+.sec-info code{font-size:12.5px;background:#e2e8f0;padding:1px 6px;border-radius:6px;word-break:break-all}
+:root[data-theme="dark"] .sec-info{background:linear-gradient(160deg,#0f2a1c,#0f172a 70%);border-color:#166534}:root[data-theme="dark"] .sec-info li{color:#cbd5e1}:root[data-theme="dark"] .sec-info li b{color:#fff}:root[data-theme="dark"] .sec-info code{background:#1e293b}</style>
 </head>
 <body>
 <!-- Lịch và nhắc việc NQG - Tác giả: Nguyễn Quang Giàu -->
@@ -120,20 +126,29 @@ footer{margin-top:60px;background:var(--navy);color:#aebbe0;padding:28px 0;font-
   <p>Phần mềm tích hợp lịch âm dương Việt Nam ngay trên màn hình nền máy tính, hỗ trợ quản lý lịch trình, ghi chú công việc, nhắc nhở tự động và theo dõi các sự kiện quan trọng trong công việc, học tập và đời sống.</p>
   <p>Thiết kế gọn nhẹ, giao diện linh hoạt, tự khởi động cùng Windows. Hoạt động ngoại tuyến, lưu trữ dữ liệu trên máy tính cá nhân và chia sẻ miễn phí đến cộng đồng.</p>
   <span class="ver">Phiên bản 1.0.0 · Tác giả: Nguyễn Quang Giàu</span>
-  <div class="hacts"><a class="hbtn g" href="NQG-Lich-1.0.0-Setup.exe" download><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Tải miễn phí (521 KB)</a></div></div>
+  <div class="hacts"><a class="hbtn g" href="NQG-Lich-1.0.0-Setup.exe" download><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Tải miễn phí (522 KB)</a></div></div>
 </div></section>
 <main class="wrap">
   <div class="shot"><picture><source type="image/webp" srcset="../lich-nhac-viec-ui-700.webp?v=3 700w, ../lich-nhac-viec-ui.webp?v=3 1400w" sizes="(max-width:1100px) 100vw, 1060px"><img src="../lich-nhac-viec-ui.webp?v=3" width="1400" height="823" alt="Giao diện Lịch và nhắc việc trên màn hình nền"></picture></div>
 
   <div class="dl" id="tai-ve">
-    <div class="box main"><span class="badge">★ Khuyên dùng</span><h3>Bộ cài đặt</h3><small>Windows 10/11 · 521 KB · tạo lối tắt, tự chạy cùng Windows</small><br>
+    <div class="box main"><span class="badge">★ Khuyên dùng</span><h3>Bộ cài đặt</h3><small>Windows 10/11 · 522 KB · tạo lối tắt, tự chạy cùng Windows</small><br>
       <a class="btn big" href="NQG-Lich-1.0.0-Setup.exe" download><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Tải bộ cài ngay</a>
-      <div class="sha">SHA256: 56023ef3f81fe77e2e62ecf69e70b83a012af94fd6381973518dfe7de4f95787</div></div>
-    <div class="box"><h3>Bản chạy ngay (không cài)</h3><small>Windows 10/11 · 261 KB · giải nén rồi chạy NQG-Lich.exe</small><br>
+      <div class="sha">SHA256: d38ddc49044d643516d9ebb19b3c5a03023849f336cbb7e4e7f8d1f1fea8d716</div></div>
+    <div class="box"><h3>Bản chạy ngay (không cài)</h3><small>Windows 10/11 · 260 KB · giải nén rồi chạy NQG-Lich.exe</small><br>
       <a class="btn o" href="NQG-Lich-1.0.0-Portable.zip" download><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Tải bản ZIP</a>
-      <div class="sha">SHA256: b7345641b722a0a2262b3c501491e92e3214ebdcfc166cb8fbd4f493c2b551bc</div></div>
+      <div class="sha">SHA256: 0567c45cd7dfd55bdca5e1b506b10b1b850e3b7d4d460c54c637f6f387b2ee3c</div></div>
   </div>
-  <p class="safe"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Đã quét bằng Microsoft Defender ngày 01/12/2026: bộ cài và bản ZIP không phát hiện mối đe dọa.</p>
+  <section class="sec-info" id="bao-mat">
+    <h3><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Thông tin bảo mật</h3>
+    <ul>
+      <li><b>Microsoft Defender</b>Đã quét ngày 01/12/2026 (chữ ký 1.463.553.0): bộ cài và bản ZIP không phát hiện mối đe dọa.</li>
+      <li><b>Nhà phát hành</b>NQG Software Hub – Nguyễn Quang Giàu. Không dùng UPX hay công cụ làm rối mã. Cài cho người dùng hiện tại, không cần quyền Administrator.</li>
+      <li><b>Kiểm tra tệp</b>Mở PowerShell tại thư mục tải về, chạy <code>Get-FileHash .\NQG-Lich-1.0.0-Setup.exe -Algorithm SHA256</code> rồi so với mã SHA256 ở trên hoặc tệp <a href="SHA256SUMS-1.0.0.txt">SHA256SUMS-1.0.0.txt</a>.</li>
+      <li><b>Cảnh báo trình duyệt</b>Phần mềm mới, chưa có chữ ký số nên Chrome hoặc SmartScreen có thể báo "tệp không thường được tải xuống". Đây là cảnh báo về độ phổ biến, không phải phát hiện virus. Hãy chỉ tải từ trang này và đối chiếu mã SHA256.</li>
+      <li><b>VirusTotal</b>Kết quả sẽ được bổ sung tại đây sau khi quét.</li>
+    </ul>
+  </section>
 
   <h2 id="danh-cho-ai">Vì sao nên dùng?</h2>
   <p class="why">Ngày nào cũng có việc: họp, lên lớp, nộp báo cáo, hạn chót, sinh nhật, ngày giỗ... Bận rộn rất dễ quên, và quên một việc đôi khi phải trả giá. <b>Lịch và nhắc việc</b> nằm ngay trên màn hình nền, mở máy là thấy cả tuần, cả tháng; đến giờ thì tự nhắc trước 10 phút. Bạn không cần nhớ hết, chỉ cần ghi vào lịch, phần mềm nhớ thay bạn.</p>
@@ -143,7 +158,7 @@ footer{margin-top:60px;background:var(--navy);color:#aebbe0;padding:28px 0;font-
     <li style="--c:#0d9488;--c2:#2dd4bf"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h5z"/></svg></span><b>Giáo viên</b>Tiết dạy, họp tổ chuyên môn, họp phụ huynh, ngày nộp hồ sơ, sổ sách. Việc lặp lại hằng tuần chỉ cần ghi một lần.</li>
     <li style="--c:#ea580c;--c2:#fb923c"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><b>Sinh viên, học sinh</b>Lịch học, lịch thi, hạn nộp bài tập, tiểu luận, ngày đóng học phí. Có lời nhắc, không còn cảnh “quên mất hôm nay thi”.</li>
     <li style="--c:#db2777;--c2:#f472b6"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 17s-3-1.8-3-3.6A1.6 1.6 0 0 1 12 13a1.6 1.6 0 0 1 3 .4c0 1.8-3 3.6-3 3.6z"/></svg></span><b>Gia đình và mọi người</b>Ngày rằm, mùng một, giỗ chạp, sinh nhật người thân theo âm lịch hay dương lịch đều nhắc đúng ngày, năm nào cũng tự lặp lại.</li>
-    <li style="--c:#16a34a;--c2:#4ade80"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><b>Hiệu quả rõ ràng</b>Đầu óc nhẹ nhàng hơn vì không phải nhớ, làm việc đúng giờ, không bỏ sót việc. Chỉ 521 KB, miễn phí, mở máy là chạy.</li>
+    <li style="--c:#16a34a;--c2:#4ade80"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><b>Hiệu quả rõ ràng</b>Đầu óc nhẹ nhàng hơn vì không phải nhớ, làm việc đúng giờ, không bỏ sót việc. Chỉ 522 KB, miễn phí, mở máy là chạy.</li>
   </ul>
 
   <h2>Hình ảnh tính năng</h2>

@@ -1,0 +1,22 @@
+# Phát hành NQG Lịch và Nhắc việc lên GitHub Releases - NQG Software Hub – Nguyễn Quang Giàu
+# Kích hoạt khi đẩy tag lich-vX.Y.Z. Tệp phát hành nằm trong lich-nhac-viec/ (đã quét Defender trước khi đẩy).
+name: Phat hanh Lich
+on:
+  push:
+    tags: ['lich-v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiem tra SHA-256 va tao Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${GITHUB_REF_NAME#lich-v}"
+          cd lich-nhac-viec
+          sha256sum -c "SHA256SUMS-$V.txt"
+          gh release create "$GITHUB_REF_NAME" "NQG-Lich-$V-Setup.exe" "NQG-Lich-$V-Portable.zip" "SHA256SUMS-$V.txt" \
+            --title "NQG Lịch và Nhắc việc $V" --notes-file "RELEASE-NOTES-$V.md"
