@@ -69,6 +69,7 @@ a,button{min-height:24px}
 
 /* header */
 @media (max-width:1140px){.hdr .cta{display:none}}
+@media (max-width:640px){.hdr .wrap{gap:6px!important}.brand{flex:0 1 auto!important;min-width:0}.brand b{font-size:15.5px;white-space:nowrap}.burger{margin-left:4px!important}}
 .hdr{position:sticky;top:0;z-index:50;background:transparent;border-bottom:1px solid transparent;transition:background .25s,border-color .25s,box-shadow .25s}
 .hdr.scrolled{background:var(--hdr-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:0 4px 20px -14px rgba(15,23,42,.35)}
 .hdr .wrap{display:flex;align-items:center;gap:14px;height:72px}
@@ -334,6 +335,19 @@ body{background:var(--white)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme .sun{display:none}:root:not([data-theme="light"]) .theme .moon{display:block}}
 .pcard .dlinfo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
 .pcard .dlinfo .copy{padding:3px 10px;font-size:12px}
+
+/* ô màu đồng bộ với trang phần mềm */
+.vals .val:nth-child(1),.steps .step:nth-child(1){--c:#2554e8;--c2:#5b8cff}
+.vals .val:nth-child(2),.steps .step:nth-child(2){--c:#7c3aed;--c2:#a78bfa}
+.vals .val:nth-child(3),.steps .step:nth-child(3){--c:#0d9488;--c2:#2dd4bf}
+.vals .val:nth-child(4){--c:#ea580c;--c2:#fb923c}
+.val,.step{position:relative;overflow:hidden;border-radius:18px;border-color:color-mix(in srgb,var(--c) 22%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--c) 9%,var(--white)) 0,var(--white) 55%);box-shadow:0 10px 26px -20px var(--c)}
+.val:before,.step:after{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--c),var(--c2))}
+.val:hover,.step:hover{transform:translateY(-4px);box-shadow:0 18px 36px -18px var(--c);border-color:color-mix(in srgb,var(--c) 40%,var(--line))}
+.val .ic{background:linear-gradient(135deg,var(--c),var(--c2));box-shadow:0 8px 18px -8px var(--c)}
+.val .no{color:var(--c)}.val h3,.step h3{color:var(--c)}
+.step::before{background:linear-gradient(135deg,var(--c),var(--c2));box-shadow:0 8px 18px -8px var(--c)}
+.step{transition:transform .25s,box-shadow .25s}
 /* thẻ phần mềm v2: 2 cột, ảnh trên, nhãn an toàn */
 .products{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
 .products .soon{grid-column:1/-1}

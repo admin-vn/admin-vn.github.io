@@ -55,6 +55,14 @@ h2{color:var(--ink);font-size:26px;margin:48px 0 18px}
 .feats b{display:block;color:var(--ink);margin-bottom:2px}
 .who{grid-template-columns:repeat(3,1fr)}@media (max-width:820px){.who{grid-template-columns:1fr}}
 .hero p,.why,.fig p,.feats li,main p{text-align:justify}
+main p.safe{text-align:left}
+
+.feats li{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--c,#2554e8) 22%,#e2e8f0);border-radius:18px;padding:20px 20px 18px;background:linear-gradient(160deg,color-mix(in srgb,var(--c,#2554e8) 9%,#fff) 0,#fff 55%);box-shadow:0 10px 26px -20px var(--c,#2554e8);transition:transform .25s,box-shadow .25s}
+.feats li:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--c),var(--c2))}
+.feats li:hover{transform:translateY(-4px);box-shadow:0 18px 36px -18px var(--c,#2554e8)}
+.feats .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:12px;background:linear-gradient(135deg,var(--c),var(--c2));box-shadow:0 8px 18px -8px var(--c)}
+.feats .ic svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feats b{color:var(--c,#0f172a)!important;font-size:16.5px;margin-bottom:6px!important}
 .why{font-size:17px;line-height:1.7;margin:0 0 18px;max-width:900px}
 ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
 .note{background:var(--royal-l);border-radius:14px;padding:14px 18px;margin-top:18px}
@@ -94,12 +102,12 @@ footer{margin-top:60px;background:var(--navy);color:#aebbe0;padding:28px 0;font-
   <h2 id="danh-cho-ai">Vì sao nên dùng?</h2>
   <p class="why">Ngày nào cũng có việc: họp, lên lớp, nộp báo cáo, hạn chót, sinh nhật, ngày giỗ... Bận rộn rất dễ quên, và quên một việc đôi khi phải trả giá. <b>Lịch và nhắc việc</b> nằm ngay trên màn hình nền, mở máy là thấy cả tuần, cả tháng; đến giờ thì tự nhắc trước 10 phút. Bạn không cần nhớ hết, chỉ cần ghi vào lịch, phần mềm nhớ thay bạn.</p>
   <ul class="feats who">
-    <li><b>Người đi làm, cán bộ văn phòng</b>Lịch họp, giao ban, tiếp khách, hạn nộp văn bản luôn hiện trước mắt. Nhắc trước 10 phút để kịp chuẩn bị, không trễ cuộc họp nào.</li>
-    <li><b>Giảng viên</b>Ghi lịch giảng, coi thi, chấm bài, hội đồng, hạn nộp đề tài. Nhìn một lần biết cả tuần bận gì, rảnh lúc nào để sắp xếp.</li>
-    <li><b>Giáo viên</b>Tiết dạy, họp tổ chuyên môn, họp phụ huynh, ngày nộp hồ sơ, sổ sách. Việc lặp lại hằng tuần chỉ cần ghi một lần.</li>
-    <li><b>Sinh viên, học sinh</b>Lịch học, lịch thi, hạn nộp bài tập, tiểu luận, ngày đóng học phí. Có lời nhắc, không còn cảnh “quên mất hôm nay thi”.</li>
-    <li><b>Gia đình và mọi người</b>Ngày rằm, mùng một, giỗ chạp, sinh nhật người thân theo âm lịch hay dương lịch đều nhắc đúng ngày, năm nào cũng tự lặp lại.</li>
-    <li><b>Hiệu quả rõ ràng</b>Đầu óc nhẹ nhàng hơn vì không phải nhớ, làm việc đúng giờ, không bỏ sót việc. Chỉ 518 KB, miễn phí, mở máy là chạy.</li>
+    <li style="--c:#2554e8;--c2:#5b8cff"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><b>Người đi làm, cán bộ văn phòng</b>Lịch họp, giao ban, tiếp khách, hạn nộp văn bản luôn hiện trước mắt. Nhắc trước 10 phút để kịp chuẩn bị, không trễ cuộc họp nào.</li>
+    <li style="--c:#7c3aed;--c2:#a78bfa"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg></span><b>Giảng viên</b>Ghi lịch giảng, coi thi, chấm bài, hội đồng, hạn nộp đề tài. Nhìn một lần biết cả tuần bận gì, rảnh lúc nào để sắp xếp.</li>
+    <li style="--c:#0d9488;--c2:#2dd4bf"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h5z"/></svg></span><b>Giáo viên</b>Tiết dạy, họp tổ chuyên môn, họp phụ huynh, ngày nộp hồ sơ, sổ sách. Việc lặp lại hằng tuần chỉ cần ghi một lần.</li>
+    <li style="--c:#ea580c;--c2:#fb923c"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><b>Sinh viên, học sinh</b>Lịch học, lịch thi, hạn nộp bài tập, tiểu luận, ngày đóng học phí. Có lời nhắc, không còn cảnh “quên mất hôm nay thi”.</li>
+    <li style="--c:#db2777;--c2:#f472b6"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 17s-3-1.8-3-3.6A1.6 1.6 0 0 1 12 13a1.6 1.6 0 0 1 3 .4c0 1.8-3 3.6-3 3.6z"/></svg></span><b>Gia đình và mọi người</b>Ngày rằm, mùng một, giỗ chạp, sinh nhật người thân theo âm lịch hay dương lịch đều nhắc đúng ngày, năm nào cũng tự lặp lại.</li>
+    <li style="--c:#16a34a;--c2:#4ade80"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><b>Hiệu quả rõ ràng</b>Đầu óc nhẹ nhàng hơn vì không phải nhớ, làm việc đúng giờ, không bỏ sót việc. Chỉ 518 KB, miễn phí, mở máy là chạy.</li>
   </ul>
 
   <h2>Hình ảnh tính năng</h2>
@@ -111,16 +119,16 @@ footer{margin-top:60px;background:var(--navy);color:#aebbe0;padding:28px 0;font-
 
   <h2>Tính năng</h2>
   <ul class="feats">
-    <li><b>Lịch âm dương</b>Ngày âm, tiết khí, ngày lễ Việt Nam, giờ hoàng đạo; số tuần trong năm.</li>
-    <li><b>Ghi chú từng ngày</b>Nhấp đúp vào ô ngày để ghi. Mỗi dòng một việc, đánh dấu việc đã xong.</li>
-    <li><b>Nhắc việc đúng giờ</b>Ghi giờ đầu dòng (8h, 14:30), lịch báo trước 10 phút kèm chuông; hoãn 5 phút đến 1 giờ.</li>
-    <li><b>Lặp lại</b>Nhắc hằng ngày, tuần, tháng, năm, cả theo âm lịch (giỗ, rằm, mùng một).</li>
-    <li><b>Nằm trên màn hình nền</b>Trong suốt tùy chỉnh, không che cửa sổ làm việc; chuột phải vẫn là menu Windows.</li>
-    <li><b>Tìm kiếm và lịch sử</b>Tìm ghi chú gõ không dấu, xem và khôi phục thay đổi, in lịch tháng.</li>
-    <li><b>Xuất, nhập</b>Lịch Google/Outlook (.ics), Excel (CSV), sao lưu JSON; đồng bộ qua OneDrive/Drive.</li>
-    <li><b>Rê chuột xem nhanh</b>Thông tin ngày âm, can chi, giờ hoàng đạo và đủ ghi chú hiện ngay khi rê chuột.</li>
-    <li><b>Tự về hôm nay</b>Xem tháng khác xong, sau 1 phút lịch tự quay về ngày hôm nay.</li>
-    <li><b>Tùy biến giao diện</b>Màu chữ, cỡ chữ, ảnh nền, kiểu xem tháng hoặc cuộn tuần.</li>
+    <li style="--c:#0284c7;--c2:#38bdf8"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></svg></span><b>Lịch âm dương</b>Ngày âm, tiết khí, ngày lễ Việt Nam, giờ hoàng đạo; số tuần trong năm.</li>
+    <li style="--c:#ca8a04;--c2:#facc15"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h6M9 7h3"/></svg></span><b>Ghi chú từng ngày</b>Nhấp đúp vào ô ngày để ghi. Mỗi dòng một việc, đánh dấu việc đã xong.</li>
+    <li style="--c:#dc2626;--c2:#f87171"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><b>Nhắc việc đúng giờ</b>Ghi giờ đầu dòng (8h, 14:30), lịch báo trước 10 phút kèm chuông; hoãn 5 phút đến 1 giờ.</li>
+    <li style="--c:#4f46e5;--c2:#818cf8"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg></span><b>Lặp lại</b>Nhắc hằng ngày, tuần, tháng, năm, cả theo âm lịch (giỗ, rằm, mùng một).</li>
+    <li style="--c:#2554e8;--c2:#5b8cff"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><b>Nằm trên màn hình nền</b>Trong suốt tùy chỉnh, không che cửa sổ làm việc; chuột phải vẫn là menu Windows.</li>
+    <li style="--c:#7c3aed;--c2:#a78bfa"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><b>Tìm kiếm và lịch sử</b>Tìm ghi chú gõ không dấu, xem và khôi phục thay đổi, in lịch tháng.</li>
+    <li style="--c:#0d9488;--c2:#2dd4bf"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 14v6h14v-6"/></svg></span><b>Xuất, nhập</b>Lịch Google/Outlook (.ics), Excel (CSV), sao lưu JSON; đồng bộ qua OneDrive/Drive.</li>
+    <li style="--c:#ea580c;--c2:#fb923c"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 7-6 2-2 6z"/></svg></span><b>Rê chuột xem nhanh</b>Thông tin ngày âm, can chi, giờ hoàng đạo và đủ ghi chú hiện ngay khi rê chuột.</li>
+    <li style="--c:#db2777;--c2:#f472b6"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="2"/></svg></span><b>Tự về hôm nay</b>Xem tháng khác xong, sau 1 phút lịch tự quay về ngày hôm nay.</li>
+    <li style="--c:#16a34a;--c2:#4ade80"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5S14 15 15 15h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></span><b>Tùy biến giao diện</b>Màu chữ, cỡ chữ, ảnh nền, kiểu xem tháng hoặc cuộn tuần.</li>
   </ul>
 
   <h2>Cài đặt và sử dụng</h2>
