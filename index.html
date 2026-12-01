@@ -338,11 +338,11 @@ body{background:var(--white)}
 
 
 /* hệ sinh thái: khung màu */
-.eco{position:relative;border-radius:24px;padding:24px 24px 20px;margin-bottom:24px;border:2px solid transparent;background:linear-gradient(var(--white),var(--white)) padding-box,linear-gradient(120deg,#2554e8,#7c3aed 35%,#db2777 65%,#f59e0b) border-box;box-shadow:0 24px 50px -30px rgba(37,84,232,.55)}
+.eco{position:relative;border-radius:24px;padding:24px 24px 20px;margin-bottom:24px;border:2px solid transparent;background:linear-gradient(var(--white),var(--white)) padding-box,linear-gradient(120deg,#2554e8,#7c3aed 55%,#db2777) border-box;box-shadow:0 24px 50px -30px rgba(37,84,232,.55)}
 .eco:before{content:"";position:absolute;inset:0;border-radius:22px;background:radial-gradient(60% 60% at 100% 0,rgba(124,58,237,.08),transparent 70%),radial-gradient(50% 60% at 0 100%,rgba(37,84,232,.07),transparent 70%);pointer-events:none}
 .eco>*{position:relative}
 .hero .eco .tag{font-size:clamp(1.15rem,2vw,1.38rem);font-weight:800;line-height:1.4;margin-bottom:10px}
-.hero .eco .tag span{background:linear-gradient(90deg,#16a34a,#0d9488);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .eco .tag span{background:linear-gradient(90deg,#2554e8,#7c3aed 55%,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .eco .lead{font-size:16px;max-width:none;text-align:justify}.hero .eco .lead+.lead{margin-top:8px}
 .eco-apps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 14px}
 .ea{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;text-decoration:none;color:var(--ink);border:1.5px solid color-mix(in srgb,var(--c) 30%,var(--line));background:linear-gradient(150deg,color-mix(in srgb,var(--c) 12%,var(--white)),var(--white) 70%);transition:transform .2s,box-shadow .2s}
@@ -453,6 +453,13 @@ body{background:var(--white)}
 .phil>div>svg{flex:none;width:30px!important;height:30px!important;padding:6px;border-radius:9px;background:linear-gradient(135deg,var(--c),var(--c2));stroke:#fff!important;stroke-width:3!important;box-shadow:0 6px 14px -6px var(--c)}
 .phil>div b{color:var(--c)!important}
 .phil>div:nth-child(1){--c:#16a34a;--c2:#4ade80}.phil>div:nth-child(2){--c:#0284c7;--c2:#38bdf8}.phil>div:nth-child(3){--c:#d97706;--c2:#fbbf24}.phil>div:nth-child(4){--c:#7c3aed;--c2:#c084fc}
+.hbrand{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.hbrand svg{width:64px;height:64px;flex:none;border-radius:18px;box-shadow:0 10px 24px -8px rgba(124,58,237,.6)}
+.hbrand .g,.brand b{background:linear-gradient(90deg,#2554e8,#7c3aed 55%,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.brand b i{background:none!important;color:inherit!important}
+.ftr .brand b{background:linear-gradient(90deg,#8fb0ff,#c4a5ff 55%,#f9a8d4);-webkit-background-clip:text;background-clip:text}
+:root[data-theme="dark"] .hbrand .g{background:linear-gradient(90deg,#8fb0ff,#c4a5ff 55%,#f9a8d4);-webkit-background-clip:text;background-clip:text}
+@media (max-width:640px){.hbrand svg{width:46px;height:46px;border-radius:13px}.hbrand{gap:10px}}
 </style>
 </head>
 <body>
@@ -490,7 +497,7 @@ body{background:var(--white)}
     <div class="wrap">
       <div class="hero-title">
         <p class="eyebrow">Hệ sinh thái phần mềm NQG</p>
-        <h1>NQG <span>SOFTWARE HUB</span></h1>
+        <h1 class="hbrand"><svg aria-hidden="true"><use href="#logo"/></svg><span class="g">NQG SOFTWARE HUB</span></h1>
       </div>
       <div>
         <div class="eco">
