@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lịch và nhắc việc NQG</title>
+<meta name="description" content="Lịch âm dương Việt Nam trên màn hình nền: ghi chú từng ngày, nhắc việc trước 10 phút, ngày lễ, tiết khí. Miễn phí, gọn nhẹ. Tác giả: Nguyễn Quang Giàu.">
+<meta name="author" content="Nguyễn Quang Giàu">
+<link rel="icon" href="logo.png">
+<meta property="og:title" content="Lịch và nhắc việc NQG"><meta property="og:image" content="https://admin-vn.github.io/lich-nhac-viec-ui.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1f4d;--royal:#2554e8;--royal-d:#1b43c4;--royal-l:#e8eefe;--ink:#0f172a;--text:#334155;--muted:#5b6478;--line:#e2e8f0;--bg:#f5f7fb;--card:#fff;--f:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--ink:#e8edf7;--text:#c3cde0;--muted:#97a3ba;--line:#24314f;--bg:#0a1430;--card:#111d3d;--royal-l:#1a2a57}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.65 var(--f);color:var(--text);background:var(--bg)}
+a{color:var(--royal)}img{max-width:100%;height:auto}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.top{background:var(--navy);color:#fff}.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.top a{color:#cdd8f6;text-decoration:none;font-weight:600;font-size:15px}.top a:hover{color:#fff}
+.hero{background:linear-gradient(135deg,#2554e8,#0b1f4d);color:#fff;padding:56px 0 120px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero .wrap{display:flex;gap:28px;align-items:center;position:relative;z-index:1}
+.hero img{width:120px;height:120px;flex:none;filter:drop-shadow(0 10px 24px rgba(0,0,0,.3))}
+.hero h1{margin:0;font-size:clamp(30px,5vw,46px);line-height:1.15;font-weight:800}
+.hero p{margin:10px 0 0;color:#cdd8f6;max-width:620px}
+.ver{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:13.5px;font-weight:600}
+.shot{margin-top:-90px;position:relative;z-index:2}
+.shot img{display:block;border-radius:16px;box-shadow:0 24px 60px -20px rgba(11,31,77,.5);border:1px solid var(--line)}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:36px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.box h3{margin:0 0 4px;color:var(--ink);font-size:19px}.box small{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:12px 22px;border-radius:12px;background:var(--royal);color:#fff;text-decoration:none;font-weight:700}
+.btn:hover{background:var(--royal-d)}.btn.o{background:transparent;color:var(--royal);border:1.5px solid var(--royal)}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sha{margin-top:12px;font:12.5px ui-monospace,Consolas,monospace;color:var(--muted);word-break:break-all}
+h2{color:var(--ink);font-size:26px;margin:48px 0 18px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;padding:0;list-style:none;margin:0}
+.feats li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.feats b{display:block;color:var(--ink);margin-bottom:2px}
+ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
+.note{background:var(--royal-l);border-radius:14px;padding:14px 18px;margin-top:18px}
+footer{margin-top:60px;background:var(--navy);color:#aebbe0;padding:28px 0;font-size:14px}footer a{color:#cdd8f6}
+@media (max-width:640px){.hero .wrap{flex-direction:column;align-items:flex-start}.hero img{width:88px;height:88px}}
+</style>
+</head>
+<body>
+<!-- Lịch và nhắc việc NQG - Tác giả: Nguyễn Quang Giàu -->
+<header class="top"><div class="wrap"><a href="https://admin-vn.github.io/">← NQG Software Hub</a><a href="#tai-ve">Tải về</a></div></header>
+<section class="hero"><div class="wrap">
+  <img src="logo.png" width="120" height="120" alt="Logo Lịch và nhắc việc NQG">
+  <div><h1>Lịch và nhắc việc</h1>
+  <p>Lịch âm dương Việt Nam ngay trên màn hình nền. Ghi chú từng ngày, nhắc việc trước 10 phút, ngày lễ, tiết khí, giờ hoàng đạo. Gọn nhẹ, miễn phí, tự chạy cùng Windows.</p>
+  <span class="ver">Phiên bản 1.0.0 · Tác giả: Nguyễn Quang Giàu</span></div>
+</div></section>
+<main class="wrap">
+  <div class="shot"><picture><source type="image/webp" srcset="../lich-nhac-viec-ui-700.webp 700w, ../lich-nhac-viec-ui.webp 1400w" sizes="(max-width:1100px) 100vw, 1060px"><img src="../lich-nhac-viec-ui.webp" width="1400" height="820" alt="Giao diện Lịch và nhắc việc trên màn hình nền"></picture></div>
+
+  <div class="dl" id="tai-ve">
+    <div class="box"><h3>Bộ cài đặt (khuyên dùng)</h3><small>Windows 10/11 · 518 KB · tạo lối tắt, tự chạy cùng Windows</small><br>
+      <a class="btn" href="NQG-Lich-1.0.0-Setup.exe" download><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Tải bộ cài</a>
+      <div class="sha">SHA256: 56e706302512b58fafe1bf211b75f2e8640c6b4122a190e0b0151413ad91e32c</div></div>
+    <div class="box"><h3>Bản chạy ngay (không cài)</h3><small>Windows 10/11 · 257 KB · giải nén rồi chạy NQG-Lich.exe</small><br>
+      <a class="btn o" href="NQG-Lich-1.0.0-Portable.zip" download><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Tải bản ZIP</a>
+      <div class="sha">SHA256: 70690a3e92087745601002924f1b5a751b28fcfd0563de1e049c0ca57d50a4fb</div></div>
+  </div>
+
+  <h2>Tính năng</h2>
+  <ul class="feats">
+    <li><b>Lịch âm dương</b>Ngày âm, tiết khí, ngày lễ Việt Nam, giờ hoàng đạo; số tuần trong năm.</li>
+    <li><b>Ghi chú từng ngày</b>Nhấp đúp vào ô ngày để ghi. Mỗi dòng một việc, đánh dấu việc đã xong.</li>
+    <li><b>Nhắc việc đúng giờ</b>Ghi giờ đầu dòng (8h, 14:30), lịch báo trước 10 phút kèm chuông; hoãn 5 phút đến 1 giờ.</li>
+    <li><b>Lặp lại</b>Nhắc hằng ngày, tuần, tháng, năm, cả theo âm lịch (giỗ, rằm, mùng một).</li>
+    <li><b>Nằm trên màn hình nền</b>Trong suốt tùy chỉnh, không che cửa sổ làm việc; chuột phải vẫn là menu Windows.</li>
+    <li><b>Tìm kiếm và lịch sử</b>Tìm ghi chú gõ không dấu, xem và khôi phục thay đổi, in lịch tháng.</li>
+    <li><b>Xuất, nhập</b>Lịch Google/Outlook (.ics), Excel (CSV), sao lưu JSON; đồng bộ qua OneDrive/Drive.</li>
+    <li><b>Tùy biến giao diện</b>Màu chữ, cỡ chữ, ảnh nền, kiểu xem tháng hoặc cuộn tuần.</li>
+  </ul>
+
+  <h2>Cài đặt và sử dụng</h2>
+  <ol class="steps">
+    <li>Tải <b>bộ cài</b> ở trên, mở file và bấm <b>Cài đặt</b> (không cần quyền quản trị).</li>
+    <li>Lịch hiện trên màn hình nền. Bấm nút <b>Menu</b> trên thanh tiêu đề để vào Cài đặt, Hướng dẫn sử dụng.</li>
+    <li>Nhấp đúp vào ô ngày để ghi chú; ghi giờ ở đầu dòng để được nhắc.</li>
+    <li>Bấm mũi tên ‹ › để xem tháng trước, tháng sau; bấm <b>Hôm nay</b> để quay về.</li>
+  </ol>
+  <div class="note">Nếu Windows SmartScreen cảnh báo do phần mềm chưa có chữ ký số, bấm <b>Thông tin thêm</b> rồi <b>Vẫn chạy</b>. Yêu cầu .NET Framework 4.5 trở lên (có sẵn trên Windows 10/11). Dữ liệu lưu trên máy bạn, không gửi đi đâu.</div>
+</main>
+<footer><div class="wrap">© 2026 NQG Software Hub · Tác giả: Nguyễn Quang Giàu · <a href="https://admin-vn.github.io/#lien-he">Góp ý, ủng hộ tác giả</a></div></footer>
+</body>
+</html>
