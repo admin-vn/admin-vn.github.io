@@ -679,26 +679,18 @@ body{background:var(--white)}
 <script>
 (function(){
   var box=document.getElementById('nqStats'); if(!box) return;
-  var NS='nqg-hub-admin-vn', API='https://api.counterapi.dev/v1/'+NS+'/';
-  var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
-  var g=function(t){for(var i=0;i<p.length;i++)if(p[i].type===t)return p[i].value};
-  var Y=g('year'),M=g('month'),D=g('day');
-  var keys={d:Y+M+D,m:Y+M,y:Y};
+  var API='https://api.counterapi.dev/v1/nqg-hub-admin-vn/';
   var fmt=function(n){return Number(n||0).toLocaleString('vi-VN')};
-  var cal='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
-  box.innerHTML='<span class="st"><span class="live" aria-hidden="true"></span>Hôm nay: <b id="sv-d">…</b> xem <i></i> <b id="sd-d">…</b> tải</span>'+
-    '<span class="st">'+cal+'Tháng '+(+M)+': <b id="sv-m">…</b> xem <i></i> <b id="sd-m">…</b> tải</span>'+
-    '<span class="st">'+cal+'Năm '+Y+': <b id="sv-y">…</b> xem <i></i> <b id="sd-y">…</b> tải</span>';
-  var hit=function(kind,up){return Promise.all(['d','m','y'].map(function(k){
-      return fetch(API+kind+'-'+keys[k]+(up?'/up':'')).then(function(r){return r.ok?r.json():{count:0}}).then(function(j){
-        var e=document.getElementById('s'+kind+'-'+k); if(e) e.textContent=fmt(j&&j.count);});
-    }))};
-  var seen=false; try{seen=sessionStorage.getItem('nqg-seen-'+keys.d)}catch(e){}
-  hit('v',!seen).then(function(){try{sessionStorage.setItem('nqg-seen-'+keys.d,'1')}catch(e){}}).catch(function(){box.style.display='none'});
-  hit('d',false).catch(function(){});
+  var eye='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var dl='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>';
+  box.innerHTML='<span class="st">'+eye+'Lượt xem: <b id="sv-all">…</b></span><span class="st">'+dl+'Lượt tải: <b id="sd-all">…</b></span>';
+  var get=function(k,up){return fetch(API+k+'-all'+(up?'/up':'')).then(function(r){return r.ok?r.json():{count:0}}).then(function(j){var e=document.getElementById('s'+k+'-all');if(e)e.textContent=fmt(j&&j.count)})};
+  var seen=false; try{seen=sessionStorage.getItem('nqg-seen')}catch(e){}
+  get('v',!seen).then(function(){try{sessionStorage.setItem('nqg-seen','1')}catch(e){}}).catch(function(){box.style.display='none'});
+  get('d',false).catch(function(){});
   document.addEventListener('click',function(ev){
-    var a=ev.target.closest&&ev.target.closest('a[href*="/releases/"]'); if(!a) return;
-    ['d','m','y'].forEach(function(k){try{fetch(API+'d-'+keys[k]+'/up',{keepalive:true})}catch(e){}});
+    var a=ev.target.closest&&ev.target.closest('a[href*="/releases/"],a[download],a[href$=".exe"],a[href$=".zip"]'); if(!a) return;
+    try{fetch(API+'d-all/up',{keepalive:true})}catch(e){}
   });
 })();
 </script>
