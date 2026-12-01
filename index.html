@@ -676,8 +676,8 @@ body{background:var(--white)}
     b.disabled=true;m.className="fb-msg";m.textContent="Đang gửi...";
     var id="GY"+Date.now().toString(36).toUpperCase().slice(-5)+Math.random().toString(36).slice(2,4).toUpperCase();var d={ma:id,name:f.name.value,contact:f.contact.value,message:f.message.value,trang:location.href,_subject:"Góp ý NQG ["+id+"] từ "+f.name.value,_template:"table",_captcha:"false"};
     fetch(FB_URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(d)})
-    .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){m.className="fb-msg ok";m.textContent="Đã gửi. Cảm ơn bạn đã góp ý!";add(d.message,id);try{localStorage.setItem("nqg-gopy-ten",d.name)}catch(e){}f.message.value=""})
-    .catch(function(){m.className="fb-msg err";m.textContent="Chưa gửi được. Vui lòng thử lại hoặc góp ý qua nhóm Zalo."})
+    .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||String(j.success)==="false")throw j;return j})}).then(function(){m.className="fb-msg ok";m.textContent="Đã gửi. Cảm ơn bạn đã góp ý!";add(d.message,id);try{localStorage.setItem("nqg-gopy-ten",d.name)}catch(e){}f.message.value=""})
+    .catch(function(j){m.className="fb-msg err";m.textContent=(j&&/activ/i.test(j.message||"")?"Hộp góp ý đang chờ tác giả kích hoạt. ":"Chưa gửi được. ")+"Vui lòng thử lại sau hoặc góp ý qua nhóm Zalo."})
     .then(function(){b.disabled=false});
   });
 })();
