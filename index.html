@@ -219,7 +219,7 @@ section{scroll-margin-top:80px}
 .fb-fab{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:999px;background:var(--royal);color:#fff;font:600 15px var(--f);box-shadow:0 10px 28px -8px rgba(37,84,232,.6);cursor:pointer}
 .fb-fab:hover{background:var(--royal-d)}
 .fb-fab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.fb-box{position:fixed;right:18px;bottom:80px;z-index:61;width:min(360px,calc(100vw - 32px));background:#fff;color:var(--ink);border-radius:18px;box-shadow:var(--sh-lg),0 0 0 1px rgba(15,23,42,.06);overflow:hidden;display:none}
+.fb-box{position:fixed;right:18px;bottom:80px;z-index:61;width:min(360px,calc(100vw - 32px));background:#fff;color:var(--ink);border-radius:18px;box-shadow:var(--sh-lg),0 0 0 1px rgba(15,23,42,.06);overflow:auto;max-height:calc(100vh - 100px);display:none}
 .fb-box.open{display:block;animation:fbIn .2s ease-out}
 @keyframes fbIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .fb-head{background:var(--navy);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
@@ -234,6 +234,12 @@ section{scroll-margin-top:80px}
 .fb-send:disabled{opacity:.6;cursor:wait}
 .fb-msg{font-size:14px;min-height:1em}.fb-msg.ok{color:#15803d}.fb-msg.err{color:#b91c1c}
 .fb-hp{position:absolute;left:-9999px}
+.fb-log{max-height:190px;overflow:auto;display:grid;gap:8px}
+.fb-log:empty{display:none}
+.fb-me{justify-self:end;max-width:88%;background:var(--royal);color:#fff;border-radius:14px 14px 4px 14px;padding:8px 12px;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.fb-me small{display:block;color:#cdd8f6;font-size:11.5px;margin-top:3px;text-align:right}
+.fb-logh{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.fb-logh button{background:none;border:0;color:var(--muted);font:12.5px var(--f);cursor:pointer;text-decoration:underline;padding:0}
 .ftr{background:var(--navy);color:#aebbe0;padding:64px 0 28px;font-size:15px}
 .ftr .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
 .ftr .brand{color:#fff;margin-bottom:14px}
@@ -631,6 +637,8 @@ body{background:var(--white)}
   <div class="fb-head"><span><b>Góp ý cho NQG</b><small>Tác giả: Nguyễn Quang Giàu</small></span><button type="button" class="fb-x" aria-label="Đóng">×</button></div>
   <form class="fb-body" id="fbForm">
     <div class="fb-bubble">Chào bạn! Hãy để lại góp ý, báo lỗi hoặc đề xuất tính năng. Tác giả sẽ đọc và phản hồi sớm.</div>
+    <div class="fb-logh" id="fbLogH" hidden><span>Góp ý bạn đã gửi</span><button type="button" id="fbClr">Xóa nhật ký</button></div>
+    <div class="fb-log" id="fbLog" aria-live="polite"></div>
     <input name="name" placeholder="Họ tên" maxlength="80" required>
     <input name="contact" placeholder="Email hoặc Zalo (không bắt buộc)" maxlength="120">
     <textarea name="message" placeholder="Nội dung góp ý..." maxlength="3000" required></textarea>
@@ -643,7 +651,14 @@ body{background:var(--white)}
 (function(){
   var FB_URL="https://formsubmit.co/ajax/quanggiau.dhsphue@gmail.com"; // điểm nhận góp ý của admin
   var box=document.getElementById("gop-y"),f=document.getElementById("fbForm"),m=f.querySelector(".fb-msg"),b=f.querySelector(".fb-send");
-  function open(e){if(e)e.preventDefault();box.classList.add("open");f.name.focus()}
+  var LK="nqg-gopy-log",log=document.getElementById("fbLog"),lh=document.getElementById("fbLogH");
+  function rd(){try{return JSON.parse(localStorage.getItem(LK))||[]}catch(e){return[]}}
+  function show(){var a=rd();log.innerHTML="";lh.hidden=!a.length;a.forEach(function(x){var d=document.createElement("div");d.className="fb-me";d.textContent=x.m;var t=document.createElement("small");t.textContent=x.t;d.appendChild(t);log.appendChild(d)});log.scrollTop=log.scrollHeight}
+  function add(msg){var a=rd();a.push({m:msg,t:new Date().toLocaleString("vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit",year:"numeric"})});a=a.slice(-50);try{localStorage.setItem(LK,JSON.stringify(a))}catch(e){}show()}
+  document.getElementById("fbClr").onclick=function(){try{localStorage.removeItem(LK)}catch(e){}show()};
+  try{var nm=localStorage.getItem("nqg-gopy-ten");if(nm)f.name.value=nm}catch(e){}
+  show();
+  function open(e){if(e)e.preventDefault();box.classList.add("open");show();(f.name.value?f.message:f.name).focus()}
   document.querySelectorAll("[data-fb]").forEach(function(a){a.addEventListener("click",open)});
   box.querySelector(".fb-x").onclick=function(){box.classList.remove("open")};
   document.addEventListener("keydown",function(e){if(e.key==="Escape")box.classList.remove("open")});
@@ -654,7 +669,7 @@ body{background:var(--white)}
     b.disabled=true;m.className="fb-msg";m.textContent="Đang gửi...";
     var d={name:f.name.value,contact:f.contact.value,message:f.message.value,trang:location.href,_subject:"Góp ý NQG từ "+f.name.value,_template:"table",_captcha:"false"};
     fetch(FB_URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(d)})
-    .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){m.className="fb-msg ok";m.textContent="Đã gửi. Cảm ơn bạn đã góp ý!";f.message.value=""})
+    .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){m.className="fb-msg ok";m.textContent="Đã gửi. Cảm ơn bạn đã góp ý!";add(d.message);try{localStorage.setItem("nqg-gopy-ten",d.name)}catch(e){}f.message.value=""})
     .catch(function(){m.className="fb-msg err";m.textContent="Chưa gửi được. Vui lòng thử lại hoặc góp ý qua nhóm Zalo."})
     .then(function(){b.disabled=false});
   });
