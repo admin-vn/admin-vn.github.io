@@ -1,9 +1,14 @@
 # Phát hành NQG Lịch và Nhắc việc lên GitHub Releases - NQG Software Hub – Nguyễn Quang Giàu
-# Kích hoạt khi đẩy tag lich-vX.Y.Z. Tệp phát hành nằm trong lich-nhac-viec/ (đã quét Defender trước khi đẩy).
+# Tự chạy khi có tệp lich-nhac-viec/SHA256SUMS-X.Y.Z.txt mới trên nhánh main
+# (tệp phát hành đã được quét Microsoft Defender trước khi đẩy lên).
 name: Phat hanh Lich
 on:
   push:
-    tags: ['lich-v*']
+    branches: [main]
+    paths:
+      - 'lich-nhac-viec/SHA256SUMS-*.txt'
+      - '.github/workflows/phat-hanh-lich.yml'
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -15,8 +20,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          V="${GITHUB_REF_NAME#lich-v}"
           cd lich-nhac-viec
-          sha256sum -c "SHA256SUMS-$V.txt"
-          gh release create "$GITHUB_REF_NAME" "NQG-Lich-$V-Setup.exe" "NQG-Lich-$V-Portable.zip" "SHA256SUMS-$V.txt" \
+          F=$(ls SHA256SUMS-*.txt | sort -V | tail -1)
+          V="${F#SHA256SUMS-}"; V="${V%.txt}"; T="lich-v$V"
+          sha256sum -c "$F"
+          if gh release view "$T" >/dev/null 2>&1; then echo "Da co $T"; exit 0; fi
+          gh release create "$T" --target "$GITHUB_SHA" "NQG-Lich-$V-Setup.exe" "NQG-Lich-$V-Portable.zip" "$F" \
             --title "NQG Lịch và Nhắc việc $V" --notes-file "RELEASE-NOTES-$V.md"
