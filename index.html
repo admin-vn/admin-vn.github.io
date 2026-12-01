@@ -336,6 +336,27 @@ body{background:var(--white)}
 .pcard .dlinfo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
 .pcard .dlinfo .copy{padding:3px 10px;font-size:12px}
 
+
+/* hệ sinh thái: khung màu */
+.eco{position:relative;border-radius:24px;padding:24px 24px 20px;margin-bottom:24px;border:2px solid transparent;background:linear-gradient(var(--white),var(--white)) padding-box,linear-gradient(120deg,#2554e8,#7c3aed 35%,#db2777 65%,#f59e0b) border-box;box-shadow:0 24px 50px -30px rgba(37,84,232,.55)}
+.eco:before{content:"";position:absolute;inset:0;border-radius:22px;background:radial-gradient(60% 60% at 100% 0,rgba(124,58,237,.08),transparent 70%),radial-gradient(50% 60% at 0 100%,rgba(37,84,232,.07),transparent 70%);pointer-events:none}
+.eco>*{position:relative}
+.hero .eco .tag{font-size:clamp(1.15rem,2vw,1.38rem);font-weight:800;line-height:1.4;margin-bottom:10px}
+.hero .eco .tag span{background:linear-gradient(90deg,#16a34a,#0d9488);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .eco .lead{font-size:16px;max-width:none;text-align:justify}
+.eco-apps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 14px}
+.ea{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;text-decoration:none;color:var(--ink);border:1.5px solid color-mix(in srgb,var(--c) 30%,var(--line));background:linear-gradient(150deg,color-mix(in srgb,var(--c) 12%,var(--white)),var(--white) 70%);transition:transform .2s,box-shadow .2s}
+.ea:hover{transform:translateY(-3px);box-shadow:0 14px 28px -16px var(--c)}
+.ea1{--c:#7c3aed}.ea2{--c:#16a34a}
+.ea img{width:44px;height:44px;border-radius:12px;flex:none;background:#fff;box-shadow:0 6px 14px -8px rgba(15,23,42,.5)}
+.ea2 img{border-radius:50%}
+.ea b{display:block;font-size:15px;color:var(--c);line-height:1.25}.ea small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.ea em{position:absolute;top:-9px;right:10px;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(135deg,#f43f5e,#e11d48);padding:2px 9px;border-radius:999px}
+.eco .points{margin:0;gap:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.eco .points li{justify-content:center;white-space:nowrap}@media (max-width:1100px){.eco .points{grid-template-columns:1fr 1fr}}
+.eco .points li{border:1.5px solid color-mix(in srgb,var(--c) 35%,var(--line));background:color-mix(in srgb,var(--c) 9%,var(--white));color:var(--c);font-weight:700;font-size:13px;padding:6px 6px;gap:5px}
+.eco .points svg{stroke:var(--c);flex:none;width:16px;height:16px}
+.eco .points .p1{--c:#16a34a}.eco .points .p2{--c:#2554e8}.eco .points .p3{--c:#7c3aed}.eco .points .p4{--c:#ea580c}
+@media (max-width:640px){.eco{padding:18px 16px 16px}.eco-apps{grid-template-columns:1fr}}
 /* ô màu đồng bộ với trang phần mềm */
 .vals .val:nth-child(1),.steps .step:nth-child(1){--c:#2554e8;--c2:#5b8cff}
 .vals .val:nth-child(2),.steps .step:nth-child(2){--c:#7c3aed;--c2:#a78bfa}
@@ -430,13 +451,20 @@ body{background:var(--white)}
         <h1>NQG <span>SOFTWARE HUB</span></h1>
       </div>
       <div>
-        <p class="tag">Hệ sinh thái phần mềm tiện ích dành cho công việc chuyên nghiệp.</p>
-        <p class="lead">Những công cụ được phát triển từ nhu cầu thực tế, giúp số hóa tài liệu, xử lý văn bản, quản lý dữ liệu và tối ưu quy trình làm việc.</p>
-        <ul class="points">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Thiết thực</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5"/><path d="M13 10V8a2 2 0 0 1 4 0v4"/><path d="M17 11a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-1a7 7 0 0 1-6-3l-2.5-4a2 2 0 0 1 3.3-2.2L9 15"/></svg>Dễ sử dụng</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Ưu tiên bảo mật</li>
-        </ul>
+        <div class="eco">
+          <p class="tag">Bộ phần mềm Việt <span>miễn phí</span> cho văn phòng, thầy cô và sinh viên.</p>
+          <p class="lead">Viết từ chính nhu cầu công việc hằng ngày: số hóa văn bản scan theo Nghị định 30, ghi lịch và tự nhắc việc đúng giờ. Chạy ngay trên máy tính, không cần Internet, dữ liệu luôn nằm trong máy của bạn.</p>
+          <div class="eco-apps">
+            <a class="ea ea1" href="https://admin-vn.github.io/nqg-pdf/"><img src="nqgpdf.webp" width="44" height="44" alt=""><span><b>NQG-PDF</b><small>PDF, scan sang Word, Excel</small></span></a>
+            <a class="ea ea2" href="https://admin-vn.github.io/lich-nhac-viec/"><img src="lich-nhac-viec.webp" width="44" height="44" alt=""><span><b>Lịch và nhắc việc</b><small>Lịch âm dương, nhắc trước 10 phút</small></span><em>Mới</em></a>
+          </div>
+          <ul class="points">
+            <li class="p1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>Miễn phí</li>
+            <li class="p2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Chạy offline</li>
+            <li class="p3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5"/><path d="M13 10V8a2 2 0 0 1 4 0v4"/><path d="M17 11a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-1a7 7 0 0 1-6-3l-2.5-4a2 2 0 0 1 3.3-2.2L9 15"/></svg>Dễ sử dụng</li>
+            <li class="p4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Bảo mật</li>
+          </ul>
+        </div>
         <div class="btns">
           <a class="btn btn-primary" href="#phan-mem">Khám phá phần mềm<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn-outline" href="#gioi-thieu">Giới thiệu NQG</a>
