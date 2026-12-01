@@ -39,7 +39,7 @@
   --r:16px;--r-lg:24px;--sh:0 1px 2px rgba(15,23,42,.05),0 8px 24px -12px rgba(15,23,42,.18);
   --sh-lg:0 2px 4px rgba(15,23,42,.04),0 24px 48px -24px rgba(11,31,77,.35);
   --f:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
-  --wrap:1200px;
+  --wrap:1080px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -310,7 +310,7 @@ section{scroll-margin-top:80px}
   .stage .back.b1{right:-6px}
   .hero .btns .btn{flex:1 1 auto}
 }
-@media (max-width:640px){.pcard .desc,.val p,.step p,.about .txt p,.prof blockquote{text-align:left}}
+
 @media (max-width:380px){
   .brand b{font-size:15px}.brand small{font-size:10px}
   .points li{font-size:13.5px;padding:7px 12px}
@@ -348,7 +348,9 @@ body{background:var(--white)}
 .ptop h3{margin-bottom:2px}
 .ptop img{width:76px;height:76px;border-radius:20px;border:4px solid var(--white);background:var(--white);box-shadow:0 10px 24px -10px rgba(11,31,77,.55)}
 .ptop h3{font-size:1.45rem;line-height:1.2}
-.pcard .desc{text-align:left;font-size:15.5px}
+.pcard .desc{text-align:justify;font-size:15.5px;line-height:1.65;min-height:calc(1.65em*4)}
+.pcard .dlinfo{flex-direction:column;align-items:flex-start;gap:6px}
+.sec-head p,.soon p{text-align:justify}
 .feats li{font-size:14px}
 .safe{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1px solid #bbf7d0}
 .safe .si{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 6px 14px -6px rgba(22,163,74,.8)}
@@ -571,7 +573,7 @@ body{background:var(--white)}
     "platform": "Windows 10/11 x64",
     "sizeMB": 168,
     "sha256": "97B30FA435875D3128A63F5093FB9C89F62DD5FD0D2EE334CF95E670C4878791",
-    "scan": "Đã quét Microsoft Defender 30/11/2026, không phát hiện mối đe dọa"
+    "scan": "Không phát hiện mối đe dọa · Microsoft Defender 30/11/2026"
   },
   {
     "id": "lich-nhac-viec",
@@ -582,14 +584,14 @@ body{background:var(--white)}
     "shot700": "lich-nhac-viec-card-700.webp?v=3",
     "shotW": 1400, "shotH": 603,
     "desc": "Người đi làm, giảng viên, giáo viên, sinh viên bận rộn dễ quên việc: ghi vào lịch trên màn hình nền, phần mềm tự nhắc trước 10 phút. Lịch âm dương, ngày lễ, tiết khí, giờ hoàng đạo; gọn nhẹ, tự chạy cùng Windows.",
-    "features": ["Lịch âm dương, ngày lễ, tiết khí", "Ghi chú từng ngày", "Nhắc việc trước 10 phút", "Lặp theo ngày, tuần, tháng, năm âm lịch", "Xuất lịch Google, Outlook, Excel", "Nằm gọn trên màn hình nền"],
+    "features": ["Lịch âm dương, ngày lễ", "Ghi chú từng ngày", "Nhắc việc trước 10 phút", "Lặp lại theo tuần, tháng, năm", "Xuất Google, Outlook, Excel", "Nằm gọn trên màn hình nền"],
     "meta": ["Windows 10/11", "Chỉ 518 KB", "Miễn phí"],
     "detail": "https://admin-vn.github.io/lich-nhac-viec/",
     "download": "https://admin-vn.github.io/lich-nhac-viec/#tai-ve",
     "platform": "Windows 10/11",
     "sizeMB": 0.5,
     "sha256": "56E706302512B58FAFE1BF211B75F2E8640C6B4122A190E0B0151413AD91E32C",
-    "scan": "Đã quét Microsoft Defender 01/12/2026, không phát hiện mối đe dọa",
+    "scan": "Không phát hiện mối đe dọa · Microsoft Defender 01/12/2026",
     "badge": "Mới"
   }
 ]
