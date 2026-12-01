@@ -80,6 +80,19 @@ ol.steps li:before{content:counter(st);position:absolute;left:16px;top:16px;widt
 main .note{position:relative;padding:16px 18px 16px 62px;border-radius:16px;background:linear-gradient(135deg,#fff7ed,#fffbeb);border:1.5px solid #fed7aa;color:#7c2d12;text-align:justify}
 main .note:before{content:"!";position:absolute;left:16px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;font-weight:900}
 @media (max-width:820px){ol.steps{grid-template-columns:1fr}.fig .cap:before{left:0;right:0;bottom:auto;top:0;width:auto;height:5px;background:linear-gradient(90deg,var(--c),var(--c2))}}
+
+@media (prefers-color-scheme:dark){
+.feats li{background:linear-gradient(160deg,color-mix(in srgb,var(--c,#2554e8) 24%,var(--card)) 0,var(--card) 60%)!important;border-color:color-mix(in srgb,var(--c,#2554e8) 45%,var(--line))!important}
+.feats li,.fig p,ol.steps li,.why{color:#dbe3f2!important}
+.feats b,.fig h3{color:color-mix(in srgb,var(--c,#5b8cff) 60%,#fff)!important}
+.fig{background:var(--card)}
+.fig .cap{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 24%,var(--card)),var(--card) 65%)}
+main ol.steps li{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,var(--card)),var(--card) 65%);border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+main ol.steps li b,.fig p b,.why b{color:#fff}
+main .note{background:linear-gradient(135deg,#3a2410,#2a1c0c);border-color:#7c4a14;color:#fde7c8}
+.box.main{background:linear-gradient(180deg,#0f2e22,var(--card) 60%)}
+.box h3{color:#fff}
+}
 .why{font-size:17px;line-height:1.7;margin:0 0 18px;max-width:900px}
 ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
 .note{background:var(--royal-l);border-radius:14px;padding:14px 18px;margin-top:18px}
