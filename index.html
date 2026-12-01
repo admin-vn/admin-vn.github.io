@@ -464,6 +464,10 @@ body{background:var(--white)}
 .ftr .nqgb,:root[data-theme="dark"] .nqgb{background:linear-gradient(90deg,#8fb0ff,#c4a5ff 55%,#f9a8d4);-webkit-background-clip:text;background-clip:text}
 .sec-head.center{text-align:center;max-width:960px!important}.sec-head.center p{text-align:center!important;margin-left:auto;margin-right:auto;max-width:100%!important}
 #gioi-thieu .sec-head{margin-bottom:22px!important;max-width:none!important}#gioi-thieu .sec-head h2{font-size:clamp(1.45rem,2.6vw,2.2rem)!important}#gioi-thieu .about{align-items:start!important}
+.hbrand .g{position:relative;display:inline-block}
+.hbrand .g:after{content:attr(data-t);position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nqgShine 3s ease-in-out infinite;pointer-events:none}
+@keyframes nqgShine{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+@media (prefers-reduced-motion:reduce){.hbrand .g:after{animation:none;display:none}}
 </style>
 </head>
 <body>
@@ -501,7 +505,7 @@ body{background:var(--white)}
     <div class="wrap">
       <div class="hero-title">
         <p class="eyebrow">Hệ sinh thái phần mềm NQG</p>
-        <h1 class="hbrand"><svg aria-hidden="true"><use href="#logo"/></svg><span class="g">NQG SOFTWARE HUB</span></h1>
+        <h1 class="hbrand"><svg aria-hidden="true"><use href="#logo"/></svg><span class="g" data-t="NQG SOFTWARE HUB">NQG SOFTWARE HUB</span></h1>
       </div>
       <div>
         <div class="eco">
