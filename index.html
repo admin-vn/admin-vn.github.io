@@ -481,6 +481,10 @@ body{background:var(--white)}
 .support .donate .row .v b{white-space:nowrap}.support .donate .copy{white-space:nowrap;flex:none}@media (min-width:641px){.support .donate .dbody{grid-template-columns:170px 1fr!important}}
 @media (max-width:640px){.support .donate{padding:18px 16px!important}.support .donate .dbody{grid-template-columns:1fr!important}.support .donate .qr{max-width:200px;justify-self:center}.support .donate .row{grid-template-columns:1fr!important;gap:4px}.support .donate .row>b,.support .donate .row .v{justify-self:start;text-align:left}}
 :root[data-theme="dark"] .support .donate{background:linear-gradient(160deg,#2a1030,#0f172a 60%)!important;border-color:#831843!important}
+.support .donate h3,.support .contact h3{display:block!important;text-align:center}
+.support .donate h3{width:max-content;margin-left:auto!important;margin-right:auto!important}
+.support .donate .dsub,.support .contact .dsub{text-align:center!important;white-space:nowrap;font-size:14px;margin:0 0 16px}
+@media (max-width:1100px){.support .donate .dsub,.support .contact .dsub{white-space:normal}}
 </style>
 </head>
 <body>
@@ -618,7 +622,7 @@ body{background:var(--white)}
       <div class="support">
         <div class="donate rv">
           <h3>Ủng hộ tác giả</h3>
-          <p class="dsub">Quét mã VietQR bằng ứng dụng ngân hàng bất kỳ. Mọi sự ủng hộ đều được trân trọng.</p>
+          <p class="dsub">Quét mã VietQR bằng ứng dụng ngân hàng bất kỳ, mọi sự ủng hộ đều trân quý.</p>
           <div class="dbody">
           <img class="qr" src="qr.png" width="420" height="375" alt="Mã VietQR ủng hộ tác giả, ngân hàng MB Bank" loading="lazy" decoding="async">
           <div class="bank">
@@ -631,7 +635,7 @@ body{background:var(--white)}
         </div>
         <div class="contact rv">
           <h3>Liên hệ và hỗ trợ</h3>
-          <p>Báo lỗi, góp ý tính năng hoặc nhận thông báo phiên bản mới.</p>
+          <p class="dsub">Báo lỗi, góp ý hoặc nhận thông báo phiên bản mới.</p>
           <a class="crow" href="https://zalo.me/g/mzkqk31owwgvojfmddqn" target="_blank" rel="noopener"><span class="i">Zalo</span><span><b>Nhóm Zalo người dùng</b><small>Hỗ trợ, góp ý, nhận bản mới</small></span></a>
           <a class="crow" href="#gop-y" data-fb><span class="i" style="background:#16a34a">✉</span><span><b>Gửi góp ý trực tiếp</b><small>Viết tin nhắn, tác giả nhận ngay</small></span></a>
           <a class="crow" href="https://www.dhsphue.edu.vn/" target="_blank" rel="noopener"><img class="i" src="dhsp.webp" width="44" height="44" alt="" aria-hidden="true" loading="lazy"><span><b>Trường Đại học Sư phạm, Đại học Huế</b><small>Đơn vị công tác của tác giả</small></span></a>
