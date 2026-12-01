@@ -2,8 +2,9 @@
   "version": "1.0.4",
   "date": "01/12/2026",
   "notes": [
-    "Cửa sổ Cài đặt rộng hơn; hiện đủ ô Chủ nhật trong Ngày cuối tuần",
-    "Ô chọn ngày cuối tuần cùng kiểu ô tích mới"
+    "Cửa sổ Cài đặt rộng hơn, khung xem trước lịch lớn hơn, thanh cuộn mảnh hiện đại",
+    "Hiện đủ ô Chủ nhật trong Ngày cuối tuần; tên thứ giữ một màu",
+    "Logo nằm ngang (bỏ kiểu hình thoi)"
   ],
   "url": "https://admin-vn.github.io/lich-nhac-viec/NQG-Lich-1.0.4-Setup.exe",
   "page": "https://admin-vn.github.io/lich-nhac-viec/"
