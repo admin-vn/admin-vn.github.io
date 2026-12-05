@@ -703,6 +703,20 @@ body{background:var(--white)}
     "sha256": "56023EF3F81FE77E2E62ECF69E70B83A012AF94FD6381973518DFE7DE4F95787",
     "scan": "Không phát hiện mối đe dọa · Microsoft Defender 01/12/2026",
     "badge": "Mới"
+  },
+  {
+    "id": "nqg-stat",
+    "name": "NQG-STAT",
+    "version": "1.0 (web)",
+    "logo": "nqgstat.webp",
+    "shot": "nqgstat-ui.webp",
+    "shot700": "nqgstat-ui-700.webp",
+    "shotW": 1400, "shotH": 603,
+    "desc": "Hệ thống quản trị nhân sự và thống kê toàn diện cho nhà trường: hồ sơ viên chức, người lao động; tiền lương, chế độ; đào tạo, bồi dưỡng; đoàn ra, đoàn vào; thi đua, khen thưởng. Số hóa dữ liệu – Chuẩn hóa nghiệp vụ – Nâng tầm quản trị.",
+    "features": ["Hồ sơ viên chức, người lao động", "Tiền lương, phụ cấp và chế độ", "Đào tạo, bồi dưỡng", "Đoàn ra, đoàn vào", "Thi đua, khen thưởng, xếp loại", "Thống kê, báo cáo tự động"],
+    "meta": ["Ứng dụng web", "Máy tính và điện thoại", "Bảo mật 2 lớp"],
+    "contact": "#lien-he",
+    "badge": "Mới"
   }
 ]
 </script>
@@ -715,19 +729,19 @@ body{background:var(--white)}
   var box=document.getElementById('products');
   box.innerHTML=list.map(function(p){
     return '<article class="pcard rv" id="sp-'+esc(p.id)+'">'+
-      '<a class="shot" href="'+esc(p.detail)+'" tabindex="-1"><picture>'+(p.shot700?'<source type="image/webp" srcset="'+esc(p.shot700)+' 700w, '+esc(p.shot)+' 1400w" sizes="(max-width:980px) 100vw, 50vw">':'')+'<img src="'+esc(p.shot)+'" width="'+p.shotW+'" height="'+p.shotH+'" alt="Giao diện phần mềm '+esc(p.name)+'" loading="lazy" decoding="async"></picture></a>'+
+      '<a class="shot" href="'+esc(p.detail||p.contact||'#')+'" tabindex="-1"><picture>'+(p.shot700?'<source type="image/webp" srcset="'+esc(p.shot700)+' 700w, '+esc(p.shot)+' 1400w" sizes="(max-width:980px) 100vw, 50vw">':'')+'<img src="'+esc(p.shot)+'" width="'+p.shotW+'" height="'+p.shotH+'" alt="Giao diện phần mềm '+esc(p.name)+'" loading="lazy" decoding="async"></picture></a>'+
       (p.badge?'<span class="new">'+esc(p.badge)+'</span>':'')+'<div class="body"><div class="ptop"><img src="'+esc(p.logo)+'" width="60" height="60" alt="Logo '+esc(p.name)+'" loading="lazy"><div><h3>'+esc(p.name)+'</h3><span class="ver" data-ver>Phiên bản '+esc(p.version)+'</span></div></div>'+
       '<p class="desc">'+esc(p.desc)+'</p>'+
       '<ul class="feats">'+p.features.map(function(f){return '<li>'+tick+esc(f)+'</li>'}).join('')+'</ul>'+
       (p.scan?'<div class="safe"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>Phần mềm an toàn</b><small>'+esc(p.scan)+'</small></div></div>':'')+'<div class="meta">'+p.meta.map(function(m){return '<span>'+esc(m)+'</span>'}).join('')+'</div>'+
-      '<div class="acts"><a class="btn btn-primary" href="'+esc(p.detail)+'">Xem chi tiết<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
-      '<a class="btn btn-dl" href="'+esc(p.download)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Tải phần mềm</a></div>'+
+      (p.detail?'<div class="acts"><a class="btn btn-primary" href="'+esc(p.detail)+'">Xem chi tiết<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
+      '<a class="btn btn-dl" href="'+esc(p.download)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Tải phần mềm</a></div>':'<div class="acts"><a class="btn btn-primary" href="'+esc(p.contact||'#lien-he')+'">Liên hệ triển khai<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="btn btn-dl" style="cursor:default;opacity:.85">Hệ thống nội bộ</span></div>')+
       (p.sha256?'<p class="dlinfo"><span>'+esc(p.platform||'')+' · '+esc(p.sizeMB)+' MB · SHA256: '+esc(p.sha256.slice(0,8))+'…'+esc(p.sha256.slice(-7))+'</span><button type="button" class="copy" data-copy-text="'+esc(p.sha256)+'" aria-label="Sao chép mã SHA256 đầy đủ">Sao chép SHA256</button></p>':'')+
       '</div></article>';
   }).join('')+
   '<div class="soon rv"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div><h3>Phần mềm mới đang được phát triển</h3><p>Các công cụ tiếp theo sẽ được giới thiệu tại đây khi sẵn sàng. Tham gia nhóm Zalo để nhận thông báo sớm.</p></div><a class="btn btn-outline btn-sm" href="https://zalo.me/g/mzkqk31owwgvojfmddqn" target="_blank" rel="noopener">Nhận thông báo</a></div>';
   var ft=document.getElementById('ftProducts');
-  if(list.length) ft.innerHTML=list.map(function(p){return '<li><a href="'+esc(p.detail)+'">'+esc(p.name)+'</a></li>'}).join('');
+  if(list.length) ft.innerHTML=list.map(function(p){return '<li><a href="'+esc(p.detail||('#sp-'+p.id))+'">'+esc(p.name)+'</a></li>'}).join('');
 
   // Phiên bản tự cập nhật theo version.json của NQG-PDF
   fetch('https://raw.githubusercontent.com/admin-vn/nqg-pdf/main/version.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
