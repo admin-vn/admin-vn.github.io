@@ -120,6 +120,7 @@ footer{margin-top:60px;background:var(--navy);color:#aebbe0;padding:28px 0;font-
 .feats .ic svg{width:19px!important;height:19px!important}
 .feats b{display:block;line-height:34px;margin-bottom:6px!important}
 .feats li{display:flow-root}</style>
+<style>.gal img,.shot img{cursor:zoom-in}#phong{position:fixed;inset:0;z-index:999;background:rgba(5,12,30,.9);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}#phong.mo{display:flex}#phong img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}#phong b{position:fixed;top:14px;right:22px;color:#fff;font-size:34px;line-height:1;cursor:pointer}</style>
 </head>
 <body>
 <!-- NQG-STAT - Tác giả: Nguyễn Quang Giàu -->
@@ -142,9 +143,9 @@ footer{margin-top:60px;background:var(--navy);color:#aebbe0;padding:28px 0;font-
   <h2>Hình ảnh giao diện</h2>
   <p class="why" style="font-size:13px;opacity:.75">Ảnh minh họa, họ tên trong ảnh là tên giả.</p>
   <div class="gal">
-    <div class="fig"><img src="anh-bang-dieu-khien.webp?v=2" width="1000" height="600" alt="Bảng điều khiển tổng quan NQG-STAT" loading="lazy"><div class="cap"><span class="tag">Tổng quan</span><h3>Bảng điều khiển</h3><p>Mở vào là thấy toàn cảnh đội ngũ: tổng số nhân sự, nam/nữ, trình độ, chức danh, độ tuổi, cảnh báo sắp đến hạn. Bấm vào bất kỳ ô số liệu nào để mở danh sách người tương ứng.</p></div></div>
-    <div class="fig"><img src="anh-thi-dua.webp?v=2" width="1000" height="600" alt="Danh sách thi đua khen thưởng chia theo đơn vị, bộ môn" loading="lazy"><div class="cap"><span class="tag">Thi đua, khen thưởng</span><h3>Danh sách chia theo đơn vị, bộ môn</h3><p>Danh sách tự chia theo đơn vị (I, II, III...) và bộ môn/tổ (1, 2, 3...), mỗi bộ môn một màu; trong đó nhóm theo danh hiệu từ cao xuống thấp, năm gần nhất lên trước. Tiêu đề cột luôn cố định khi cuộn.</p></div></div>
-    <div class="fig"><img src="anh-xep-loai.webp?v=2" width="1000" height="600" alt="Tổng quan đánh giá xếp loại" loading="lazy"><div class="cap"><span class="tag">Đánh giá, xếp loại</span><h3>Không bỏ sót ai</h3><p>Tự đếm HTXSNV, HTTNV, HTNV, KHTNV theo năm; khung đỏ báo ngay những người chưa có kết quả, rê chuột để xem tên. Tỷ lệ theo đơn vị, bộ môn hiển thị bằng biểu đồ trực quan.</p></div></div>
+    <div class="fig"><img src="anh-bang-dieu-khien.webp?v=3" width="1000" height="600" alt="Bảng điều khiển tổng quan NQG-STAT" loading="lazy"><div class="cap"><span class="tag">Tổng quan</span><h3>Bảng điều khiển</h3><p>Mở vào là thấy toàn cảnh đội ngũ: tổng số nhân sự, nam/nữ, trình độ, chức danh, độ tuổi, cảnh báo sắp đến hạn. Bấm vào bất kỳ ô số liệu nào để mở danh sách người tương ứng.</p></div></div>
+    <div class="fig"><img src="anh-thi-dua.webp?v=3" width="1000" height="600" alt="Danh sách thi đua khen thưởng chia theo đơn vị, bộ môn" loading="lazy"><div class="cap"><span class="tag">Thi đua, khen thưởng</span><h3>Danh sách chia theo đơn vị, bộ môn</h3><p>Danh sách tự chia theo đơn vị (I, II, III...) và bộ môn/tổ (1, 2, 3...), mỗi bộ môn một màu; trong đó nhóm theo danh hiệu từ cao xuống thấp, năm gần nhất lên trước. Tiêu đề cột luôn cố định khi cuộn.</p></div></div>
+    <div class="fig"><img src="anh-xep-loai.webp?v=3" width="1000" height="600" alt="Tổng quan đánh giá xếp loại" loading="lazy"><div class="cap"><span class="tag">Đánh giá, xếp loại</span><h3>Không bỏ sót ai</h3><p>Tự đếm HTXSNV, HTTNV, HTNV, KHTNV theo năm; khung đỏ báo ngay những người chưa có kết quả, rê chuột để xem tên. Tỷ lệ theo đơn vị, bộ môn hiển thị bằng biểu đồ trực quan.</p></div></div>
   </div>
 
   <h2>Tính năng</h2>
@@ -155,6 +156,10 @@ footer{margin-top:60px;background:var(--navy);color:#aebbe0;padding:28px 0;font-
 </main>
 <footer><div class="wrap">© 2026 NQG Software Hub · Tác giả: Nguyễn Quang Giàu · <a href="https://admin-vn.github.io/#lien-he">Góp ý, liên hệ tác giả</a></div></footer>
 <script>document.getElementById("themeBtn2").onclick=function(){var r=document.documentElement,n=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("nqg-theme",n)}catch(e){}}</script>
+<div id="phong" role="dialog" aria-label="Xem ảnh phóng to"><b aria-label="Đóng">×</b><img alt=""></div>
+<script>(function(){var p=document.getElementById('phong'),im=p.querySelector('img');
+document.querySelectorAll('.gal img,.shot img').forEach(function(i){i.addEventListener('click',function(e){e.preventDefault();im.src=i.currentSrc||i.src;im.alt=i.alt;p.classList.add('mo')})});
+p.addEventListener('click',function(){p.classList.remove('mo')});document.addEventListener('keydown',function(e){if(e.key==='Escape')p.classList.remove('mo')})})();</script>
 <script src="/lang.js" defer></script>
 </body>
 </html>
