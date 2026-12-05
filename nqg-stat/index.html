@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<script>try{var t=localStorage.getItem("nqg-theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NQG-STAT – Hệ thống quản trị nhân sự và thống kê</title>
+<meta name="description" content="NQG-STAT: hệ thống quản trị nhân sự và thống kê toàn diện cho nhà trường – hồ sơ viên chức, tiền lương, đào tạo, đoàn ra, thi đua khen thưởng. Tác giả: Nguyễn Quang Giàu.">
+<meta name="author" content="Nguyễn Quang Giàu">
+<link rel="icon" href="logo.png?v=3">
+<meta property="og:title" content="NQG-STAT – Quản trị nhân sự và thống kê"><meta property="og:image" content="https://admin-vn.github.io/nqgstat-ui.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1f4d;--royal:#2554e8;--royal-d:#1b43c4;--royal-l:#e8eefe;--ink:#0f172a;--text:#334155;--muted:#5b6478;--line:#e2e8f0;--bg:#f5f7fb;--card:#fff;--f:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+:root[data-theme="dark"]{--ink:#e8edf7;--text:#c3cde0;--muted:#97a3ba;--line:#24314f;--bg:#0a1430;--card:#111d3d;--royal-l:#1a2a57;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.65 var(--f);color:var(--text);background:var(--bg)}
+a{color:var(--royal)}img{max-width:100%;height:auto}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.top{background:var(--navy);color:#fff}.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.top a{color:#cdd8f6;text-decoration:none;font-weight:600;font-size:15px}.top a:hover{color:#fff}
+.top .home{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff}.top .home:hover{background:rgba(255,255,255,.22)}
+.top .tdl{padding:8px 16px;border-radius:999px;background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;box-shadow:0 6px 16px -6px rgba(34,197,94,.7)}
+.top svg,.hbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hacts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.hbtn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:14px;font-weight:800;font-size:17px;text-decoration:none;color:#fff}
+.hbtn.g{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 12px 28px -10px rgba(34,197,94,.9);animation:pulse 2.2s infinite}.hbtn.g:hover{filter:brightness(1.08)}
+.hbtn.w{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.4);font-weight:700}.hbtn.w:hover{background:rgba(255,255,255,.24)}
+@keyframes pulse{0%,100%{box-shadow:0 12px 28px -10px rgba(34,197,94,.9),0 0 0 0 rgba(34,197,94,.55)}60%{box-shadow:0 12px 28px -10px rgba(34,197,94,.9),0 0 0 14px rgba(34,197,94,0)}}
+.box.main{border:2px solid #22c55e;background:linear-gradient(180deg,#f0fdf4,#fff 60%);position:relative;box-shadow:0 18px 40px -22px rgba(22,163,74,.6)}
+.badge{position:absolute;top:-13px;left:22px;background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px}
+.btn.big{font-size:18px;padding:15px 30px;background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 12px 26px -10px rgba(22,163,74,.9);animation:pulse 2.2s infinite}.btn.big:hover{filter:brightness(1.08);background:linear-gradient(135deg,#22c55e,#16a34a)}
+.btn.o{border-width:2px!important;font-size:17px;padding:13px 26px}
+.back{text-align:center;margin:50px 0 0}.back .hbtn{background:var(--navy)}.back .hbtn:hover{background:var(--royal)}
+@media (prefers-reduced-motion:reduce){.hbtn.g,.btn.big{animation:none}}
+.top .tr{display:flex;align-items:center;gap:8px;margin-left:auto}
+.tgl{width:40px;height:40px;border-radius:10px;border:1px solid rgba(127,140,170,.35);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer}
+.tgl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tgl .moon{display:none}:root[data-theme="dark"] .tgl .sun{display:none}:root[data-theme="dark"] .tgl .moon{display:block}
+.hero{background:linear-gradient(135deg,#2554e8,#0b1f4d);color:#fff;padding:56px 0 120px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero .wrap{display:flex;gap:28px;align-items:center;position:relative;z-index:1}
+.hero img{width:120px;height:120px;flex:none;filter:drop-shadow(0 10px 24px rgba(0,0,0,.3))}
+.hero h1{margin:0;font-size:clamp(30px,5vw,46px);line-height:1.15;font-weight:800}
+.hero p{margin:10px 0 0;color:#cdd8f6;max-width:620px}
+.ver{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:13.5px;font-weight:600}
+.shot{margin-top:-90px;position:relative;z-index:2}
+.shot img{display:block;border-radius:16px;box-shadow:0 24px 60px -20px rgba(11,31,77,.5);border:1px solid var(--line)}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:36px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.box h3{margin:0 0 4px;color:var(--ink);font-size:19px}.box small{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:12px 22px;border-radius:12px;background:var(--royal);color:#fff;text-decoration:none;font-weight:700}
+.btn:hover{background:var(--royal-d)}.btn.o{background:transparent;color:var(--royal);border:1.5px solid var(--royal)}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.safe{display:flex;align-items:center;gap:8px;margin:-14px 0 8px;color:#15803d;font-weight:600;font-size:14.5px}.safe svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sha{margin-top:12px;font:12.5px ui-monospace,Consolas,monospace;color:var(--muted);word-break:break-all}
+h2{color:var(--ink);font-size:26px;margin:48px 0 18px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;padding:0;list-style:none;margin:0}
+.feats li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.feats b{display:block;color:var(--ink);margin-bottom:2px}
+.who{grid-template-columns:repeat(3,1fr)}@media (max-width:820px){.who{grid-template-columns:1fr}}
+.hero p,.why,.fig p,.feats li,main p{text-align:justify}
+main p.safe{text-align:left}
+
+.feats li{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--c,#2554e8) 22%,#e2e8f0);border-radius:18px;padding:20px 20px 18px;background:linear-gradient(160deg,color-mix(in srgb,var(--c,#2554e8) 9%,#fff) 0,#fff 55%);box-shadow:0 10px 26px -20px var(--c,#2554e8);transition:transform .25s,box-shadow .25s}
+.feats li:before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--c),var(--c2))}
+.feats li:hover{transform:translateY(-4px);box-shadow:0 18px 36px -18px var(--c,#2554e8)}
+.feats .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:12px;background:linear-gradient(135deg,var(--c),var(--c2));box-shadow:0 8px 18px -8px var(--c)}
+.feats .ic svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feats b{color:var(--c,#0f172a)!important;font-size:16.5px;margin-bottom:6px!important}
+
+/* ô chữ có màu */
+.gal .fig:nth-child(1){--c:#2554e8;--c2:#5b8cff}.gal .fig:nth-child(2){--c:#0d9488;--c2:#2dd4bf}.gal .fig:nth-child(3){--c:#db2777;--c2:#f472b6}
+.fig{border:1.5px solid color-mix(in srgb,var(--c) 28%,#e2e8f0);box-shadow:0 14px 32px -22px var(--c);transition:transform .25s,box-shadow .25s}
+.fig:hover{transform:translateY(-4px);box-shadow:0 22px 40px -20px var(--c)}
+.fig .cap{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 10%,#fff),#fff 60%)}
+.fig .cap:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--c),var(--c2))}
+.fig .tag{align-self:flex-start;background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;box-shadow:0 6px 14px -6px var(--c)}
+.fig h3{color:var(--c)!important}
+.feats:not(.who){grid-template-columns:repeat(2,minmax(0,1fr))}@media (max-width:820px){.feats:not(.who){grid-template-columns:1fr}}
+main ol.steps{list-style:none;padding:0;margin:0;counter-reset:st;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ol.steps li{counter-increment:st;position:relative;margin:0;padding:18px 18px 18px 66px;border-radius:16px;background:#fff;border:1.5px solid color-mix(in srgb,var(--c) 25%,#e2e8f0);box-shadow:0 10px 24px -20px var(--c);text-align:justify}
+ol.steps li:nth-child(1){--c:#2554e8;--c2:#5b8cff}ol.steps li:nth-child(2){--c:#7c3aed;--c2:#a78bfa}ol.steps li:nth-child(3){--c:#0d9488;--c2:#2dd4bf}ol.steps li:nth-child(4){--c:#ea580c;--c2:#fb923c}
+ol.steps li:before{content:counter(st);position:absolute;left:16px;top:16px;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(135deg,var(--c),var(--c2));box-shadow:0 6px 14px -6px var(--c)}
+main .note{position:relative;padding:16px 18px 16px 62px;border-radius:16px;background:linear-gradient(135deg,#fff7ed,#fffbeb);border:1.5px solid #fed7aa;color:#7c2d12;text-align:justify}
+main .note:before{content:"!";position:absolute;left:16px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;font-weight:900}
+@media (max-width:820px){ol.steps{grid-template-columns:1fr}.fig .cap:before{left:0;right:0;bottom:auto;top:0;width:auto;height:5px;background:linear-gradient(90deg,var(--c),var(--c2))}}
+
+:root[data-theme="dark"] .feats li{background:linear-gradient(160deg,color-mix(in srgb,var(--c,#2554e8) 24%,var(--card)) 0,var(--card) 60%)!important;border-color:color-mix(in srgb,var(--c,#2554e8) 45%,var(--line))!important}
+:root[data-theme="dark"] .feats li,:root[data-theme="dark"] .fig p,:root[data-theme="dark"] ol.steps li,:root[data-theme="dark"] .why{color:#dbe3f2!important}
+:root[data-theme="dark"] .feats b,:root[data-theme="dark"] .fig h3{color:color-mix(in srgb,var(--c,#5b8cff) 60%,#fff)!important}
+:root[data-theme="dark"] .fig{background:var(--card)}
+:root[data-theme="dark"] .fig .cap{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 24%,var(--card)),var(--card) 65%)}
+:root[data-theme="dark"] main ol.steps li{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,var(--card)),var(--card) 65%);border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+:root[data-theme="dark"] main ol.steps li b,:root[data-theme="dark"] .fig p b,:root[data-theme="dark"] .why b{color:#fff}
+:root[data-theme="dark"] main .note{background:linear-gradient(135deg,#3a2410,#2a1c0c);border-color:#7c4a14;color:#fde7c8}
+:root[data-theme="dark"] .box.main{background:linear-gradient(180deg,#0f2e22,var(--card) 60%)}
+:root[data-theme="dark"] .box h3{color:#fff}
+.why{font-size:17px;line-height:1.7;margin:0 0 18px;max-width:none}
+ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
+.note{background:var(--royal-l);border-radius:14px;padding:14px 18px;margin-top:18px}
+.gal{display:grid;gap:22px}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1.5fr 1fr;align-items:center}
+.fig img{display:block;width:100%;height:auto}
+.fig .cap{padding:22px 26px}.fig h3{margin:0 0 8px;color:var(--ink);font-size:20px}.fig p{margin:0}
+.tag{display:inline-block;margin-bottom:10px;padding:3px 10px;border-radius:999px;background:var(--royal-l);color:var(--royal);font-size:12.5px;font-weight:700}
+@media (max-width:820px){.fig{grid-template-columns:1fr}}
+footer{margin-top:60px;background:var(--navy);color:#aebbe0;padding:28px 0;font-size:14px}footer a{color:#cdd8f6}
+@media (max-width:640px){.hero .wrap{flex-direction:column;align-items:flex-start}.hero img{width:88px;height:88px}}
+</style>
+<style>.hero .htag{font-weight:800;font-size:1.08rem;margin:4px 0 8px;color:inherit}.hero .htag span{color:#fde047}.hero p{text-align:justify;max-width:none!important}.wrap{max-width:1200px!important}.hero .wrap>img{width:140px!important;height:140px!important}@media (max-width:640px){.hero .wrap>img{width:96px!important;height:96px!important}}.hero{padding-top:34px!important}.hero .wrap>div{flex:1;min-width:0}.hero .htag{margin:2px 0 4px!important}.hero p+p{margin-top:6px!important}.hero .ver{vertical-align:middle;margin-right:12px}.hero .hacts{display:inline-flex!important;vertical-align:middle;margin-top:12px!important}</style>
+<style>.sec-info{margin:18px 0 8px;padding:16px 20px;border-radius:18px;border:1.5px solid #bbf7d0;background:linear-gradient(160deg,#f0fdf4,#fff 70%);position:relative;overflow:hidden}
+.sec-info:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#16a34a,#4ade80)}
+.sec-info h3{display:flex;align-items:center;gap:8px;margin:2px 0 8px;color:#15803d;font-size:17px}.sec-info h3 svg{width:22px;height:22px;fill:none;stroke:#16a34a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sec-info ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}.sec-info li{font-size:14.5px;line-height:1.55;text-align:justify;color:#334155}.sec-info li b{color:#0f172a;margin-right:6px}.sec-info li b:after{content:":"}
+.sec-info code{font-size:12.5px;background:#e2e8f0;padding:1px 6px;border-radius:6px;word-break:break-all}
+:root[data-theme="dark"] .sec-info{background:linear-gradient(160deg,#0f2a1c,#0f172a 70%);border-color:#166534}:root[data-theme="dark"] .sec-info li{color:#cbd5e1}:root[data-theme="dark"] .sec-info li b{color:#fff}:root[data-theme="dark"] .sec-info code{background:#1e293b}</style>
+<style>.feats li{padding:12px 16px 12px!important}
+.feats .ic{float:left;width:34px!important;height:34px!important;border-radius:10px!important;margin:0 10px 6px 0!important}
+.feats .ic svg{width:19px!important;height:19px!important}
+.feats b{display:block;line-height:34px;margin-bottom:6px!important}
+.feats li{display:flow-root}</style>
+</head>
+<body>
+<!-- NQG-STAT - Tác giả: Nguyễn Quang Giàu -->
+<header class="top"><div class="wrap"><a class="home" href="https://admin-vn.github.io/"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Trang chủ</a><span class="tr"><button class="tgl" id="themeBtn2" type="button" aria-label="Chuyển giao diện sáng, tối"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></span></div></header>
+<section class="hero"><div class="wrap">
+  <img src="logo.webp" width="120" height="120" alt="Logo NQG-STAT">
+  <div><h1>NQG-STAT</h1>
+  <p class="htag">Số hóa <span>dữ liệu</span> – Chuẩn hóa <span>nghiệp vụ</span> – Nâng tầm <span>quản trị</span></p>
+  <p>Giải pháp quản trị và số hóa toàn diện các nghiệp vụ nhân sự trong nhà trường. Tập trung quản lý hồ sơ viên chức, người lao động; tiền lương, chế độ chính sách; đào tạo, bồi dưỡng; đoàn ra, đoàn vào; thi đua, khen thưởng và các hoạt động quản lý nhân sự khác.</p>
+  <p>Tích hợp dữ liệu, tự động hóa thống kê và tổng hợp báo cáo, hỗ trợ công tác quản lý chính xác, minh bạch và hiệu quả trên một nền tảng thống nhất.</p>
+  <span class="ver">Phiên bản 1.0 (ứng dụng web) · Tác giả: Nguyễn Quang Giàu</span>
+  <div class="hacts"><a class="hbtn g" href="https://admin-vn.github.io/#lien-he"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>Liên hệ triển khai</a></div></div>
+</div></section>
+<main class="wrap">
+  <div class="shot"><picture><source type="image/webp" srcset="../nqgstat-ui-700.webp 700w, ../nqgstat-ui.webp 1400w" sizes="(max-width:1100px) 100vw, 1060px"><img src="../nqgstat-ui.webp" width="1400" height="603" alt="Trang đăng nhập NQG-STAT"></picture></div>
+
+  <h2 id="danh-cho-ai">Dành cho ai?</h2>
+  <p class="why">Công tác nhân sự trong nhà trường có rất nhiều đầu việc: hồ sơ, lương, đào tạo, đoàn ra, thi đua, xếp loại... và thường nằm rải rác trong nhiều tệp Excel, nhiều quyết định giấy. <b>NQG-STAT</b> gom tất cả về một nơi: <b>lãnh đạo</b> xem nhanh số liệu mọi lúc trên điện thoại, <b>chuyên viên</b> nhập liệu một lần và có ngay thống kê, báo cáo; dữ liệu vẫn đồng bộ với tệp thống kê Excel đang dùng.</p>
+
+  <h2>Hình ảnh giao diện</h2>
+  <p class="why" style="font-size:13px;opacity:.75">Ảnh minh họa, họ tên trong ảnh là tên giả.</p>
+  <div class="gal">
+    <div class="fig"><img src="anh-bang-dieu-khien.webp" width="1000" height="600" alt="Bảng điều khiển tổng quan NQG-STAT" loading="lazy"><div class="cap"><span class="tag">Tổng quan</span><h3>Bảng điều khiển</h3><p>Mở vào là thấy toàn cảnh đội ngũ: tổng số nhân sự, nam/nữ, trình độ, chức danh, độ tuổi, cảnh báo sắp đến hạn. Bấm vào bất kỳ ô số liệu nào để mở danh sách người tương ứng.</p></div></div>
+    <div class="fig"><img src="anh-thi-dua.webp" width="1000" height="600" alt="Danh sách thi đua khen thưởng chia theo đơn vị, bộ môn" loading="lazy"><div class="cap"><span class="tag">Thi đua, khen thưởng</span><h3>Danh sách chia theo đơn vị, bộ môn</h3><p>Danh sách tự chia theo đơn vị (I, II, III...) và bộ môn/tổ (1, 2, 3...), mỗi bộ môn một màu; trong đó nhóm theo danh hiệu từ cao xuống thấp, năm gần nhất lên trước. Tiêu đề cột luôn cố định khi cuộn.</p></div></div>
+    <div class="fig"><img src="anh-xep-loai.webp" width="1000" height="600" alt="Tổng quan đánh giá xếp loại" loading="lazy"><div class="cap"><span class="tag">Đánh giá, xếp loại</span><h3>Không bỏ sót ai</h3><p>Tự đếm HTXSNV, HTTNV, HTNV, KHTNV theo năm; khung đỏ báo ngay những người chưa có kết quả, rê chuột để xem tên. Tỷ lệ theo đơn vị, bộ môn hiển thị bằng biểu đồ trực quan.</p></div></div>
+  </div>
+
+  <h2>Tính năng</h2>
+  <ul class="feats"><li style="--c:#2554e8;--c2:#5b8cff"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.9-3.4 3.4-5.2 6.5-5.2s5.6 1.8 6.5 5.2"/></svg></span><b>Hồ sơ viên chức, người lao động</b>Tra cứu, sửa, thêm hồ sơ; dữ liệu ghi thẳng về tệp thống kê Excel của đơn vị.</li><li style="--c:#0ea5a4;--c2:#2563eb"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span><b>Tiền lương, phụ cấp và chế độ</b>Theo dõi hệ số lương, nâng lương, phụ cấp và các chế độ chính sách.</li><li style="--c:#7c3aed;--c2:#c026d3"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><b>Đào tạo, bồi dưỡng</b>Theo dõi người đang đi học, lịch sử đào tạo, cảnh báo quá hạn.</li><li style="--c:#0284c7;--c2:#06b6d4"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></span><b>Đoàn ra, đoàn vào</b>Quản lý chuyến công tác nước ngoài, báo cáo sau chuyến, thống kê theo nước, đơn vị.</li><li style="--c:#f59e0b;--c2:#ea580c"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.9-4.3 4.1 1 5.8L12 16.5 6.8 19.2l1-5.8L3.5 9.3l5.9-.9z"/></svg></span><b>Thi đua, khen thưởng, xếp loại</b>Nhập quyết định từ file scan (có OCR) hoặc nhập tay; tự tổng hợp theo đơn vị, bộ môn, cá nhân.</li><li style="--c:#10b981;--c2:#0d9488"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg></span><b>Nghỉ phép, nghỉ chế độ</b>Ghi nhận ngày nghỉ, thống kê theo loại và đơn vị.</li><li style="--c:#db2777;--c2:#7c3aed"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b>Thống kê, báo cáo tự động</b>Bảng điều khiển, biểu đồ, xuất Excel; số liệu tự cập nhật khi dữ liệu thay đổi.</li><li style="--c:#475569;--c2:#0f172a"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><b>Bảo mật nhiều lớp</b>Phân quyền theo vai trò, xác thực 2 lớp qua email hoặc ứng dụng, tự sao lưu và khôi phục dữ liệu.</li></ul>
+
+  <h2>Triển khai</h2>
+  <p class="why">NQG-STAT là <b>hệ thống nội bộ</b>, chạy trên máy chủ của đơn vị, dùng được trên máy tính và điện thoại qua trình duyệt, không cần cài đặt. Dữ liệu nằm hoàn toàn tại đơn vị. Liên hệ tác giả để được tư vấn triển khai.</p>
+</main>
+<footer><div class="wrap">© 2026 NQG Software Hub · Tác giả: Nguyễn Quang Giàu · <a href="https://admin-vn.github.io/#lien-he">Góp ý, liên hệ tác giả</a></div></footer>
+<script>document.getElementById("themeBtn2").onclick=function(){var r=document.documentElement,n=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("nqg-theme",n)}catch(e){}}</script>
+<script src="/lang.js" defer></script>
+</body>
+</html>

@@ -713,8 +713,9 @@ body{background:var(--white)}
     "shot700": "nqgstat-ui-700.webp",
     "shotW": 1400, "shotH": 603,
     "desc": "Hệ thống quản trị nhân sự và thống kê toàn diện cho nhà trường: hồ sơ viên chức, người lao động; tiền lương, chế độ; đào tạo, bồi dưỡng; đoàn ra, đoàn vào; thi đua, khen thưởng. Số hóa dữ liệu – Chuẩn hóa nghiệp vụ – Nâng tầm quản trị.",
-    "features": ["Hồ sơ viên chức, người lao động", "Tiền lương, phụ cấp và chế độ", "Đào tạo, bồi dưỡng", "Đoàn ra, đoàn vào", "Thi đua, khen thưởng, xếp loại", "Thống kê, báo cáo tự động"],
+    "features": ["Hồ sơ viên chức, NLĐ", "Lương, phụ cấp, chế độ", "Đào tạo, bồi dưỡng", "Đoàn ra, đoàn vào", "Thi đua, xếp loại", "Thống kê, báo cáo"],
     "meta": ["Ứng dụng web", "Máy tính và điện thoại", "Bảo mật 2 lớp"],
+    "detail": "https://admin-vn.github.io/nqg-stat/",
     "contact": "#lien-he",
     "badge": "Mới"
   }
@@ -734,8 +735,8 @@ body{background:var(--white)}
       '<p class="desc">'+esc(p.desc)+'</p>'+
       '<ul class="feats">'+p.features.map(function(f){return '<li>'+tick+esc(f)+'</li>'}).join('')+'</ul>'+
       (p.scan?'<div class="safe"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>Phần mềm an toàn</b><small>'+esc(p.scan)+'</small></div></div>':'')+'<div class="meta">'+p.meta.map(function(m){return '<span>'+esc(m)+'</span>'}).join('')+'</div>'+
-      (p.detail?'<div class="acts"><a class="btn btn-primary" href="'+esc(p.detail)+'">Xem chi tiết<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
-      '<a class="btn btn-dl" href="'+esc(p.download)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Tải phần mềm</a></div>':'<div class="acts"><a class="btn btn-primary" href="'+esc(p.contact||'#lien-he')+'">Liên hệ triển khai<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><span class="btn btn-dl" style="cursor:default;opacity:.85">Hệ thống nội bộ</span></div>')+
+      (p.download?'<div class="acts"><a class="btn btn-primary" href="'+esc(p.detail)+'">Xem chi tiết<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'+
+      '<a class="btn btn-dl" href="'+esc(p.download)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Tải phần mềm</a></div>':'<div class="acts"><a class="btn btn-primary" href="'+esc(p.contact||'#lien-he')+'">Liên hệ triển khai<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-dl" href="'+esc(p.detail||'#')+'">Xem chi tiết</a></div>')+
       (p.sha256?'<p class="dlinfo"><span>'+esc(p.platform||'')+' · '+esc(p.sizeMB)+' MB · SHA256: '+esc(p.sha256.slice(0,8))+'…'+esc(p.sha256.slice(-7))+'</span><button type="button" class="copy" data-copy-text="'+esc(p.sha256)+'" aria-label="Sao chép mã SHA256 đầy đủ">Sao chép SHA256</button></p>':'')+
       '</div></article>';
   }).join('')+
